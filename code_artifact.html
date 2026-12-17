@@ -1,0 +1,3274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>社会人人生スロット 〜12 TURNS CAREER SLOT〜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Orbitron:wght@700;900&family=Zen+Antique&display=swap" rel="stylesheet">
+  <style>
+/* 方向性：深い紫紺の遊技場に、金属の筐体と箔押しの図柄カード。通常時は暗く、当たりの色だけが画面を支配する */
+:root {
+  --night: #07061a;
+  --panel: #1a1746;
+  --panel-deep: #0e0c29;
+  --gold: #f5c84b;
+  --gold-deep: #b67d11;
+  --t0: #e9e7dc;
+  --t1: #22d67a;
+  --t2: #3d8bff;
+  --t3: #ff2f52;
+  --t4: #ffc21a;
+  --t5: #ffffff;
+  --disp: "Dela Gothic One", "Hiragino Kaku Gothic ProN", sans-serif;
+  --body: "M PLUS Rounded 1c", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  --num: "Orbitron", ui-monospace, monospace;
+  --serif: "Zen Antique", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  color: #f4f3ff;
+  font-family: var(--body);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(67, 32, 124, 0.72), transparent 52%),
+    radial-gradient(circle at 86% 24%, rgba(12, 63, 115, 0.58), transparent 48%),
+    radial-gradient(circle at 50% 92%, rgba(100, 18, 70, 0.55), transparent 55%),
+    var(--night);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.015) 0 2px,
+      transparent 2px 10px
+    );
+  background-size: 16px 16px, auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Hitstop Freeze */
+body.hs * {
+  animation-play-state: paused !important;
+}
+
+body.hs .fold {
+  transform: scale(1.022);
+  transition: transform 0.08s ease-out;
+}
+
+/* Screen Shake */
+@keyframes shakeMild {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-5px, 3px) rotate(-0.8deg); }
+  40% { transform: translate(5px, -4px) rotate(0.8deg); }
+  60% { transform: translate(-4px, -2px) rotate(-0.5deg); }
+  80% { transform: translate(4px, 3px) rotate(0.5deg); }
+}
+
+@keyframes shakeHeavy {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  15% { transform: translate(-11px, 6px) rotate(-1.5deg); }
+  30% { transform: translate(11px, -7px) rotate(1.5deg); }
+  45% { transform: translate(-9px, -5px) rotate(-1.2deg); }
+  60% { transform: translate(9px, 6px) rotate(1.2deg); }
+  75% { transform: translate(-5px, 4px) rotate(-0.6deg); }
+}
+
+.fold.shake {
+  animation: shakeMild 0.36s ease-out;
+}
+
+.fold.shake2 {
+  animation: shakeHeavy 0.52s ease-out;
+}
+
+/* Fullscreen Background Surge */
+.bg-surge {
+  position: fixed;
+  inset: -40%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.bg-surge.tier-3 {
+  opacity: 0.42;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 47, 82, 0.38) 0deg 12deg,
+    transparent 12deg 24deg
+  );
+  animation: spinSlow 14s linear infinite;
+}
+
+.bg-surge.tier-4 {
+  opacity: 0.55;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 194, 26, 0.45) 0deg 10deg,
+    rgba(255, 100, 40, 0.16) 10deg 20deg
+  );
+  animation: spinSlow 9s linear infinite;
+}
+
+.bg-surge.tier-5 {
+  opacity: 0.65;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 47, 82, 0.45),
+    rgba(255, 194, 26, 0.45),
+    rgba(34, 214, 122, 0.45),
+    rgba(61, 139, 255, 0.45),
+    rgba(181, 107, 255, 0.45),
+    rgba(255, 47, 82, 0.45)
+  );
+  animation: spinSlow 4.5s linear infinite;
+}
+
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+.fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 45;
+}
+
+.flash-overlay {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.flash-overlay.go {
+  animation: flashBang 0.42s ease-out;
+}
+
+@keyframes flashBang {
+  0% { opacity: 0.88; }
+  100% { opacity: 0; }
+}
+
+/* Cut-in Banner */
+.cutin {
+  position: fixed;
+  left: -10%;
+  right: -10%;
+  top: 40%;
+  padding: 18px 20px;
+  text-align: center;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-50%) rotate(-5deg) scaleX(0.2);
+  border-top: 3px solid #ffffff;
+  border-bottom: 3px solid #ffffff;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.85);
+}
+
+.cutin.active {
+  animation: cutinSlash 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cutin.tier-3 {
+  background: linear-gradient(90deg, #6b0018, #ff2f52, #6b0018);
+}
+
+.cutin.tier-4 {
+  background: linear-gradient(90deg, #634200, #ffc21a, #fff1a8, #ffc21a, #634200);
+}
+
+.cutin.tier-5 {
+  background: linear-gradient(90deg, #ff2f52, #ffc21a, #22d67a, #3d8bff, #b56bff, #ff2f52);
+}
+
+.cutin-text {
+  font-family: var(--disp);
+  font-size: clamp(1.5rem, 6vw, 2.4rem);
+  color: #ffffff;
+  letter-spacing: 0.06em;
+  text-shadow:
+    -2px -2px 0 #000,
+    2px -2px 0 #000,
+    -2px 2px 0 #000,
+    2px 2px 0 #000,
+    0 4px 16px rgba(0, 0, 0, 0.9);
+}
+
+@keyframes cutinSlash {
+  0% { opacity: 0; transform: translateY(-50%) rotate(-5deg) scaleX(0.15); }
+  18% { opacity: 1; transform: translateY(-50%) rotate(-5deg) scaleX(1.04); }
+  78% { opacity: 1; transform: translateY(-50%) rotate(-5deg) scaleX(1); }
+  100% { opacity: 0; transform: translateY(-50%) rotate(-5deg) scaleX(1.18); }
+}
+
+/* ==========================================
+   Main Fold Layout
+   ========================================== */
+.fold {
+  position: relative;
+  z-index: 5;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 10px 10px 28px;
+}
+
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.title-wrap {
+  transform: skewX(-6deg);
+}
+
+.title-sub {
+  font-family: var(--num);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: #a9b4ff;
+}
+
+.main-logo {
+  margin: 0;
+  font-family: var(--disp);
+  font-size: clamp(1.38rem, 5.2vw, 1.75rem);
+  line-height: 1.1;
+  background: linear-gradient(180deg, #fffbe2 0%, #ffd24c 52%, #cf7f0c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 #1b0e00) drop-shadow(0 0 10px rgba(255, 200, 60, 0.35));
+}
+
+.header-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.pill-toggle {
+  font-family: var(--body);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(17, 14, 46, 0.85);
+  color: #9ea6cc;
+  cursor: pointer;
+}
+
+.pill-toggle.on {
+  border-color: rgba(245, 200, 75, 0.6);
+  color: #ffe89e;
+  background: rgba(45, 34, 88, 0.92);
+}
+
+/* ==========================================
+   12-Turn Timeline
+   ========================================== */
+.timeline-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 14px 4px 6px;
+  margin-bottom: 8px;
+  overflow-x: auto;
+}
+
+.tl-pill-wrap {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tl-exam-mark {
+  position: absolute;
+  top: -13px;
+  font-size: 0.62rem;
+  line-height: 1;
+  color: #ff4769;
+  text-shadow: 0 0 6px rgba(255, 71, 105, 0.8);
+}
+
+.tl-pill {
+  width: 100%;
+  text-align: center;
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 4px 1px;
+  border-radius: 6px;
+  background: rgba(26, 23, 70, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #828ab3;
+  white-space: nowrap;
+}
+
+.tl-pill.done {
+  background: linear-gradient(180deg, #ffe389, #c88714);
+  border-color: #fff2b8;
+  color: #261600;
+}
+
+.tl-pill.active {
+  background: #ffffff;
+  border-color: var(--gold);
+  color: #141033;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+  transform: translateY(-2px);
+}
+
+.tl-pill.ext {
+  border-color: #ff5b7f;
+  color: #ffadc0;
+}
+
+.tl-pill.kk {
+  background: linear-gradient(120deg, #ff3e64, #ffd23f, #22d67a, #3d8bff, #b56bff, #ff3e64);
+  background-size: 250% 250%;
+  animation: rainbowShift 2.5s linear infinite;
+  color: #ffffff;
+  border-color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+@keyframes rainbowShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* ==========================================
+   6-Stat Neon Grid
+   ========================================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.stat-card {
+  position: relative;
+  background: rgba(14, 12, 41, 0.92);
+  border: 1.5px solid var(--sc, #4c5690);
+  border-radius: 10px;
+  padding: 6px 8px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.55);
+}
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.stat-label-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 8px var(--sc);
+}
+
+.stat-name {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #e4e7ff;
+}
+
+.stat-num {
+  font-family: var(--num);
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-bar-track {
+  position: relative;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stat-bar-lead {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #ffffff;
+  border-radius: 999px;
+}
+
+.stat-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--sc);
+  border-radius: 999px;
+  transition: width 0.65s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.stat-pop {
+  position: absolute;
+  right: 6px;
+  top: -8px;
+  font-family: var(--num);
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: #ffe36e;
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
+  animation: popFloat 0.95s ease-out forwards;
+}
+
+@keyframes popFloat {
+  0% { opacity: 0; transform: translateY(6px) scale(0.8); }
+  20% { opacity: 1; transform: translateY(0) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-16px) scale(1); }
+}
+
+/* Summary Strip */
+.summary-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(13, 11, 36, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 5px 12px;
+  margin-bottom: 10px;
+}
+
+.power-box {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.power-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #a3abdb;
+}
+
+.power-val {
+  font-family: var(--num);
+  font-size: 1.32rem;
+  font-weight: 900;
+  background: linear-gradient(180deg, #fff8cc, #ffd13b, #c77b09);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.career-history-strip {
+  font-family: var(--serif);
+  font-size: 0.73rem;
+  color: #d6dbff;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.strip-sep {
+  opacity: 0.4;
+  margin: 0 3px;
+}
+
+/* ==========================================
+   Pachislot Cabinet
+   ========================================== */
+.machine {
+  position: relative;
+  border-radius: 18px;
+  padding: 20px 12px 12px;
+  background: linear-gradient(160deg, #f9e38c 0%, #c8911f 35%, #8c5a06 70%, #e6b843 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.7),
+    inset 0 -3px 6px rgba(60, 30, 0, 0.7),
+    0 12px 30px rgba(0, 0, 0, 0.65);
+  margin-bottom: 12px;
+}
+
+.machine.rush {
+  background: linear-gradient(120deg, #ff3e64, #ffd23f, #22d67a, #3d8bff, #b56bff, #ff3e64);
+  background-size: 260% 260%;
+  animation: rainbowShift 2s linear infinite;
+  box-shadow:
+    0 0 28px rgba(255, 215, 70, 0.55),
+    0 12px 32px rgba(0, 0, 0, 0.75);
+}
+
+.crest {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--num);
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #ffe998;
+  background: linear-gradient(180deg, #352305, #140c01);
+  border: 1.5px solid #ffd56b;
+  border-radius: 999px;
+  padding: 2px 14px;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+
+.lamps {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.lamps-top {
+  margin-bottom: 6px;
+}
+
+.lamps-bot {
+  margin-top: 6px;
+}
+
+.lamps i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3d2804;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  animation: lampChase 2s infinite;
+  animation-delay: calc(var(--i) * 0.14s);
+}
+
+.machine.rush .lamps i {
+  animation: lampRush 0.28s infinite;
+  animation-delay: calc(var(--i) * 0.04s);
+}
+
+@keyframes lampChase {
+  0%, 100% { background: #3d2804; box-shadow: none; }
+  35% { background: #ffe47a; box-shadow: 0 0 8px #ffd02f; }
+}
+
+@keyframes lampRush {
+  0% { background: #ff3e64; box-shadow: 0 0 10px #ff3e64; }
+  33% { background: #ffd23f; box-shadow: 0 0 10px #ffd23f; }
+  66% { background: #22d67a; box-shadow: 0 0 10px #22d67a; }
+  100% { background: #3d8bff; box-shadow: 0 0 10px #3d8bff; }
+}
+
+/* Reel Window */
+.window {
+  position: relative;
+  background: #04030c;
+  border: 2px solid #2b2110;
+  border-radius: 12px;
+  padding: 9px;
+  box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.95);
+  overflow: hidden;
+}
+
+.window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.07) 0%, transparent 38%, transparent 100%);
+}
+
+.window-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.window-turn-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.win-age {
+  font-family: var(--disp);
+  font-size: 0.96rem;
+  color: #fff3b0;
+}
+
+.win-sub {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #a6aed9;
+}
+
+.window-badges {
+  display: flex;
+  gap: 5px;
+}
+
+.badge-exam {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e11d48;
+  color: #ffffff;
+  animation: pulseBadge 0.8s infinite alternate;
+}
+
+.badge-rush {
+  font-family: var(--num);
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff2f52, #ffc21a, #22d67a, #3d8bff);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+@keyframes pulseBadge {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+/* 3x2 Reel Grid */
+.reel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.slot-cell {
+  position: relative;
+  min-height: 92px;
+  border-radius: 10px;
+  padding: 8px 6px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  overflow: hidden;
+  border: 2px solid #444;
+  transition: transform 0.14s ease;
+}
+
+.slot-cell.idle {
+  background: rgba(25, 22, 58, 0.65);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #6a729c;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.slot-cell.spinning {
+  background: linear-gradient(180deg, #1b1745, #2b2369, #1b1745);
+  border-color: #8b7ce8;
+  color: #d6d9ff;
+  justify-content: center;
+  animation: reelBlur 0.16s linear infinite;
+}
+
+@keyframes reelBlur {
+  0% { transform: translateY(-2px); filter: blur(0.4px); }
+  50% { transform: translateY(2px); filter: blur(1px); }
+  100% { transform: translateY(-2px); filter: blur(0.4px); }
+}
+
+.slot-cell.stopped {
+  animation: cellLand 0.24s cubic-bezier(0.2, 1.35, 0.4, 1);
+}
+
+@keyframes cellLand {
+  0% { transform: scale(1.12, 0.88); }
+  60% { transform: scale(0.96, 1.05); }
+  100% { transform: scale(1, 1); }
+}
+
+/* Rarity Card Surfaces */
+.slot-cell.t0,
+.rung.t0 {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 15px, rgba(130, 120, 95, 0.14) 15px 16px),
+    var(--t0);
+  border-color: #8d8774;
+  color: #2d291f;
+}
+
+.slot-cell.t1,
+.rung.t1 {
+  background: linear-gradient(160deg, #9bf7c6 0%, #19c46c 48%, #0a8a48 100%);
+  border-color: #b7ffda;
+  color: #042916;
+}
+
+.slot-cell.t2,
+.rung.t2 {
+  background: linear-gradient(160deg, #a9d0ff 0%, #2f7dff 48%, #1246c4 100%);
+  border-color: #cce3ff;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 15, 60, 0.7);
+}
+
+.slot-cell.t3,
+.rung.t3 {
+  background:
+    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.12) 0deg 14deg, transparent 14deg 28deg),
+    linear-gradient(160deg, #ff7a92 0%, #ff2f52 48%, #96001f 100%);
+  border-color: #ffc2cc;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(60, 0, 12, 0.9);
+}
+
+.slot-cell.t4,
+.rung.t4 {
+  background:
+    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.22) 0deg 14deg, transparent 14deg 28deg),
+    linear-gradient(160deg, #fff8cf 0%, #ffd23f 48%, #c98a12 100%);
+  border-color: #fff8d6;
+  color: #3b2200;
+}
+
+.slot-cell.t5,
+.rung.t5 {
+  background: linear-gradient(125deg, #ff2f52, #ffc21a, #22d67a, #3d8bff, #b56bff, #ff2f52);
+  background-size: 250% 250%;
+  animation: rainbowShift 1.8s linear infinite;
+  border-color: #ffffff;
+  color: #ffffff;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+
+.slot-cell.t3::after,
+.slot-cell.t4::after,
+.slot-cell.t5::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.48) 50%, transparent 65%);
+  animation: sheenSweep 1.7s infinite;
+  pointer-events: none;
+}
+
+@keyframes sheenSweep {
+  0% { transform: translateX(-80%); }
+  100% { transform: translateX(80%); }
+}
+
+.rib {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-bottom-right-radius: 7px;
+  background: rgba(0, 0, 0, 0.68);
+  color: #ffffff;
+}
+
+.mult-badge {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  font-family: var(--num);
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #ffe33b;
+  color: #211400;
+  border: 1px solid #000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+.ct {
+  margin-top: 13px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.28;
+  word-break: keep-all;
+}
+
+.ce {
+  margin-top: 5px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(7, 6, 26, 0.84);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.ce b {
+  font-family: var(--num);
+  color: #ffe36e;
+  margin-left: 2px;
+}
+
+/* ==========================================
+   Spin Button & Status Ticker
+   ========================================== */
+.controls-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.spin-btn {
+  width: 100%;
+  font-family: var(--disp);
+  font-size: 1.18rem;
+  letter-spacing: 0.04em;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 2px solid #fff3b5;
+  color: #2b1800;
+  background: linear-gradient(180deg, #fff5bf 0%, #ffc838 45%, #d68509 100%);
+  box-shadow:
+    0 5px 0 #7a4500,
+    0 10px 20px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  animation: breatheBtn 1.2s ease-in-out infinite alternate;
+  transition: transform 0.08s ease;
+}
+
+.spin-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #7a4500;
+}
+
+.spin-btn:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+  animation: none;
+}
+
+.spin-btn.exam-mode {
+  color: #ffffff;
+  border-color: #ffc4cf;
+  background: linear-gradient(180deg, #ff748c 0%, #f01d47 50%, #990020 100%);
+  box-shadow:
+    0 5px 0 #570011,
+    0 0 22px rgba(255, 47, 82, 0.55);
+  animation: breatheBtn 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes breatheBtn {
+  from { transform: scale(1); }
+  to { transform: scale(1.015); }
+}
+
+.status-ticker {
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #d7dcff;
+  background: rgba(10, 9, 30, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9px;
+  padding: 8px 12px;
+}
+
+/* About & Footer */
+.about-card {
+  background: rgba(15, 13, 44, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.about-summary {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #ffe38e;
+  cursor: pointer;
+}
+
+.about-body {
+  font-size: 0.78rem;
+  color: #c8cef0;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.about-body ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  color: #8b93bd;
+  text-align: center;
+}
+
+/* ==========================================
+   Ladder Screening Modal
+   ========================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(4, 3, 15, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow-y: auto;
+}
+
+.ladder-cabinet {
+  width: 100%;
+  max-width: 460px;
+  background: #120f35;
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 0 40px rgba(245, 200, 75, 0.28);
+}
+
+.ladder-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ladder-eyebrow {
+  font-family: var(--num);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: #9ba6e0;
+}
+
+.ladder-title {
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: #fff4c2;
+}
+
+.ladder-score-box {
+  text-align: right;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 220, 120, 0.4);
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+
+.ladder-score-label {
+  display: block;
+  font-size: 0.64rem;
+  color: #9ba6e0;
+}
+
+.ladder-score-val {
+  font-family: var(--num);
+  font-size: 1.15rem;
+  color: #ffe36e;
+}
+
+.guarantee-banner {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  color: #ffffff;
+  background: linear-gradient(90deg, #ff2f52, #ffc21a, #22d67a, #3d8bff);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.ladder-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 5px;
+}
+
+.rung {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.82rem;
+  font-weight: 800;
+  opacity: 0.32;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.rung.lit {
+  opacity: 1;
+  transform: scale(1.02);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.4);
+}
+
+.rung.passed {
+  opacity: 0.62;
+}
+
+.rung.final-land {
+  opacity: 1;
+  transform: scale(1.04);
+  box-shadow: 0 0 22px rgba(255, 224, 90, 0.85);
+}
+
+.rung-hanko {
+  font-family: var(--serif);
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 1px 7px;
+  border: 2px solid #dc2626;
+  color: #dc2626;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 5px;
+  transform: rotate(-8deg);
+  animation: hankoSlam 0.25s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes hankoSlam {
+  0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
+  100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+
+.ladder-result-note {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffe8a3;
+}
+
+.ladder-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-ladder-primary {
+  font-size: 1rem;
+  padding: 11px 16px;
+}
+
+.btn-extend {
+  width: 100%;
+  font-family: var(--body);
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #9ba6ff;
+  background: linear-gradient(180deg, #3b3f99, #202364);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* ==========================================
+   Official Parchment Certificate
+   ========================================== */
+.cert-wrap {
+  width: 100%;
+  max-width: 460px;
+  margin: auto;
+}
+
+.cert {
+  border-radius: 16px;
+  padding: 10px;
+  background: linear-gradient(145deg, #fff3ad, #d69c24, #875806, #f7d972);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+  margin-bottom: 12px;
+}
+
+.cert-in {
+  position: relative;
+  border-radius: 10px;
+  padding: 20px 16px 16px;
+  color: #2b2214;
+  background:
+    repeating-linear-gradient(-30deg, rgba(170, 140, 80, 0.05) 0 8px, transparent 8px 16px),
+    #fbf5e6;
+  border: 3px double #b68928;
+  text-align: center;
+}
+
+.cert-hanko {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid #cf222e;
+  color: #cf222e;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12deg);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.cert-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #7c6230;
+}
+
+.cert-header-title {
+  margin: 2px 0 10px;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  letter-spacing: 0.12em;
+  color: #3d2c0b;
+}
+
+.cert-rank-title {
+  font-family: var(--disp);
+  font-size: 1.42rem;
+  line-height: 1.25;
+  color: #164e9e;
+  margin-bottom: 4px;
+}
+
+.cert-sub-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #6e5628;
+  margin-bottom: 8px;
+}
+
+.cert-epitaph {
+  margin: 0 0 14px;
+  font-family: var(--serif);
+  font-size: 0.86rem;
+  color: #45371c;
+}
+
+.cert-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.78rem;
+}
+
+.cert-table th,
+.cert-table td {
+  padding: 6px 4px;
+  border-top: 1px dashed #c8b282;
+}
+
+.cert-table th {
+  width: 78px;
+  color: #735c31;
+  font-weight: 800;
+}
+
+.cert-table td {
+  color: #241b0c;
+  font-weight: 700;
+}
+
+.setting-reveal-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #dbe0ff;
+  background: #0d0b26;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+}
+
+.seg-num {
+  font-family: var(--num);
+  font-size: 1.28rem;
+  color: #ff4769;
+  background: #1a0610;
+  border: 1px solid #ff4769;
+  border-radius: 6px;
+  padding: 1px 10px;
+  text-shadow: 0 0 8px rgba(255, 71, 105, 0.75);
+}
+
+.comp-box {
+  background: rgba(17, 15, 48, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.comp-summary {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #ffe38e;
+  cursor: pointer;
+}
+
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.comp-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: #9ba3cc;
+}
+
+.comp-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #303457;
+  flex-shrink: 0;
+}
+
+.comp-item.unlocked {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.comp-item.unlocked .comp-dot {
+  background: #ffd23f;
+  box-shadow: 0 0 6px #ffd23f;
+}
+
+.cert-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cert-share-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-x,
+.btn-copy {
+  font-family: var(--body);
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 11px 10px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+}
+
+.btn-x {
+  background: #0f1419;
+  color: #ffffff;
+}
+
+.btn-copy {
+  background: #3343b8;
+  color: #ffffff;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  background: #ffffff;
+  color: #141033;
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 9px 18px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+  </style>
+</head>
+<body>
+  <!-- Background & Fullscreen FX Layers -->
+  <div id="bg-surge" class="bg-surge" aria-hidden="true"></div>
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <div id="flash-overlay" class="flash-overlay" aria-hidden="true"></div>
+  <div id="cutin" class="cutin" aria-hidden="true">
+    <div id="cutin-text" class="cutin-text">RUSH突入!!</div>
+  </div>
+
+  <!-- Main Arcade Viewport -->
+  <div id="fold" class="fold">
+    <header class="top-header">
+      <div class="title-wrap">
+        <div class="title-sub">CAREER LIFE SLOT</div>
+        <h1 class="main-logo">社会人人生スロット</h1>
+      </div>
+      <div class="header-toggles">
+        <button id="btn-sound" class="pill-toggle on" type="button">音：あり</button>
+        <button id="btn-fx" class="pill-toggle on" type="button">演出：ド派手</button>
+      </div>
+    </header>
+
+    <!-- 12-Turn Timeline -->
+    <nav id="timeline-bar" class="timeline-bar" aria-label="キャリア年表"></nav>
+
+    <!-- 6-Stat Neon HUD -->
+    <section id="stats-grid" class="stats-grid" aria-label="キャリアステータス"></section>
+
+    <!-- Summary Strip -->
+    <div class="summary-strip">
+      <div class="power-box">
+        <span class="power-label">市場価値</span>
+        <strong id="total-power" class="power-val">60</strong>
+      </div>
+      <div id="career-history-strip" class="career-history-strip">
+        <span id="strip-28">28歳：―</span>
+        <span class="strip-sep">/</span>
+        <span id="strip-40">40歳：―</span>
+      </div>
+    </div>
+
+    <!-- Pachislot Cabinet -->
+    <section id="slot-machine" class="machine">
+      <div class="crest">12 TURNS CAREER SLOT</div>
+      <div id="lamps-top" class="lamps lamps-top" aria-hidden="true"></div>
+
+      <div class="window">
+        <div class="window-head">
+          <div class="window-turn-info">
+            <span id="win-age" class="win-age">22歳</span>
+            <span id="win-sub" class="win-sub">新卒配属</span>
+          </div>
+          <div class="window-badges">
+            <span id="badge-exam" class="badge-exam hidden">審査の年</span>
+            <span id="badge-rush" class="badge-rush hidden">RUSH 1連</span>
+          </div>
+        </div>
+
+        <div id="reel-grid" class="reel-grid"></div>
+      </div>
+
+      <div id="lamps-bot" class="lamps lamps-bot" aria-hidden="true"></div>
+    </section>
+
+    <!-- Spin CTA & LED Ticker -->
+    <div class="controls-wrap">
+      <button id="btn-spin" class="spin-btn" type="button">22歳 を回す！</button>
+      <div id="status-ticker" class="status-ticker">ふだんは静か。当たりを引けば RUSH 突入！</div>
+    </div>
+
+    <!-- Below the Fold: Rules, Rates & Counter -->
+    <details class="about-card">
+      <summary class="about-summary">遊び方・確率と裏設定の仕様</summary>
+      <div class="about-body">
+        <p><strong>基本ルール：</strong>新卒22歳から60歳までの全12回転で6つの能力（実務・営業・人脈・資産・胆力・豪運）を伸ばし、<strong>28歳・40歳・60歳</strong>の3つのキャリア審査で頂点を目指します。</p>
+        <ul>
+          <li><strong>横一列そろい（×2）・全マス同色（×5）：</strong>同じレアリティが揃うと獲得ステータスが倍増します。</li>
+          <li><strong>当たり ＆ RUSH：</strong>赤以上を引くと RUSH 突入！ 次回転の継続率は <strong>赤 52% / 金 70% / 虹 84%</strong>。</li>
+          <li><strong>復活演出：</strong>金・虹の初回当たり時、一度ノーマル揃いに見せてから雷撃で逆転昇格することがあります。</li>
+          <li><strong>虹は裏切らない：</strong>虹図柄を引いた区間は該当審査で<strong>金ランク以上（最終審査なら完全FIRE以上）</strong>が確定保証されます。</li>
+          <li><strong>裏設定（1〜10）：</strong>開始時に秘密の「設定 1〜10」が抽選され（当たり確率 7.0%〜17.8%）、最終証明書で種明かしされます。</li>
+        </ul>
+      </div>
+    </details>
+
+    <footer class="site-footer">
+      <span id="play-count-text">これまでに 0 回 遊ばれました</span>
+      <span class="footer-note">※点滅や派手な演出が苦手な方は右上の「演出：ひかえめ」をお使いください</span>
+    </footer>
+  </div>
+
+  <!-- ==========================================
+       キャリア審査ラダーモーダル
+       ========================================== -->
+  <div id="modal-ladder" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ladder-title">
+    <div class="ladder-cabinet">
+      <div class="ladder-head">
+        <div>
+          <div class="ladder-eyebrow">CAREER SCREENING</div>
+          <h2 id="ladder-title" class="ladder-title">28歳 キャリア分岐審査</h2>
+        </div>
+        <div class="ladder-score-box">
+          <span class="ladder-score-label">審査スコア</span>
+          <strong id="ladder-score" class="ladder-score-val">0</strong>
+        </div>
+      </div>
+
+      <div id="ladder-guarantee-banner" class="guarantee-banner hidden">
+        🌈 「虹は裏切らない」実績発動！上位ポジション確定へ急上昇！
+      </div>
+
+      <div class="ladder-body">
+        <ul id="ladder-list" class="ladder-list"></ul>
+      </div>
+
+      <div id="ladder-result-note" class="ladder-result-note">審査中...</div>
+
+      <div id="ladder-actions" class="ladder-actions hidden">
+        <button id="btn-ladder-next" class="spin-btn btn-ladder-primary" type="button">次へ進む</button>
+        <button id="btn-ladder-extend" class="btn-extend hidden" type="button">退職金を賭けて起業・再挑戦！（残り2回）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       最終キャリア証明書モーダル
+       ========================================== -->
+  <div id="view-certificate" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cert-final-name">
+    <div class="cert-wrap">
+      <div class="cert">
+        <div class="cert-in">
+          <div id="cert-hanko" class="cert-hanko">認定</div>
+          <div class="cert-kicker">あなたの社会人人生</div>
+          <h2 class="cert-header-title">キャリア証明書</h2>
+
+          <div id="cert-rank-badge" class="cert-rank-title">伝説のサラリーマン社長</div>
+          <div id="cert-final-name" class="cert-sub-title">組織の頂点</div>
+          <p id="cert-epitaph" class="cert-epitaph">平社員の配属ガチャから始まり、ついに組織のトップに君臨した。</p>
+
+          <table class="cert-table">
+            <tbody>
+              <tr>
+                <th>28歳分岐</th>
+                <td id="cert-28">―</td>
+              </tr>
+              <tr>
+                <th>40歳審査</th>
+                <td id="cert-40">―</td>
+              </tr>
+              <tr>
+                <th>市場価値</th>
+                <td id="cert-power">0</td>
+              </tr>
+              <tr>
+                <th>戦績</th>
+                <td id="cert-record">虹0 / 金0 / 赤0 / 最長0連</td>
+              </tr>
+              <tr>
+                <th>実績</th>
+                <td id="cert-achievements">―</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="setting-reveal-box">
+        <span>この人生の初期設定は</span>
+        <strong id="cert-setting-num" class="seg-num">7</strong>
+        <span>でした（1〜10）</span>
+      </div>
+
+      <details class="comp-box">
+        <summary id="comp-summary" class="comp-summary">最終キャリア図鑑（0 / 12 解放）</summary>
+        <div id="comp-grid" class="comp-grid"></div>
+      </details>
+
+      <div class="cert-actions">
+        <button id="btn-replay" class="spin-btn" type="button">もう一度、新卒から回す！</button>
+        <div class="cert-share-row">
+          <button id="btn-share-x" class="btn-x" type="button">𝕏 で結果をポスト</button>
+          <button id="btn-copy-result" class="btn-copy" type="button">結果をコピー</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+(function (root) {
+  'use strict';
+
+  var CareerSlot = (root.CareerSlot = root.CareerSlot || {});
+
+  var SETTINGS = [
+    { level: 1,  weight: 14, atariRate: 0.070, atariTiers: [75, 21, 4] },
+    { level: 2,  weight: 13, atariRate: 0.082, atariTiers: [73, 22, 5] },
+    { level: 3,  weight: 12, atariRate: 0.094, atariTiers: [70, 24, 6] },
+    { level: 4,  weight: 11, atariRate: 0.106, atariTiers: [68, 25, 7] },
+    { level: 5,  weight: 10, atariRate: 0.118, atariTiers: [66, 26, 8] },
+    { level: 6,  weight: 9,  atariRate: 0.130, atariTiers: [63, 28, 9] },
+    { level: 7,  weight: 8,  atariRate: 0.142, atariTiers: [61, 29, 10] },
+    { level: 8,  weight: 7,  atariRate: 0.154, atariTiers: [59, 30, 11] },
+    { level: 9,  weight: 6,  atariRate: 0.166, atariTiers: [56, 32, 12] },
+    { level: 10, weight: 5,  atariRate: 0.178, atariTiers: [54, 33, 13] }
+  ];
+
+  var RUSH_CONT = {
+    3: 0.52,
+    4: 0.70,
+    5: 0.84
+  };
+
+  var TURNS = [
+    { label: '22歳', sub: '新卒配属', phase: 'early' },
+    { label: '24歳', sub: '若手修業', phase: 'early' },
+    { label: '26歳', sub: '3年目の壁', phase: 'early' },
+    { label: '28歳', sub: 'キャリア分岐', phase: 'early', exam: 'exam28', examTitle: '28歳 キャリア分岐審査' },
+    { label: '31歳', sub: '中堅エース', phase: 'mid' },
+    { label: '34歳', sub: '副業・修羅場', phase: 'mid' },
+    { label: '37歳', sub: 'リーダー期', phase: 'mid' },
+    { label: '40歳', sub: '管理職・独立', phase: 'mid', exam: 'exam40', examTitle: '40歳 ポジション審査' },
+    { label: '45歳', sub: '脂の乗る期', phase: 'late' },
+    { label: '50歳', sub: '経営・資産期', phase: 'late' },
+    { label: '55歳', sub: '総仕上げ', phase: 'late' },
+    { label: '60歳', sub: '最終格付け', phase: 'late', exam: 'examFinal', examTitle: '最終キャリア格付け審査' }
+  ];
+
+  var STATS = [
+    { key: 'skill', label: '実務', color: '#3d8bff', maxBar: 400, icon: '💻' },
+    { key: 'sales', label: '営業', color: '#22d67a', maxBar: 400, icon: '📈' },
+    { key: 'net',   label: '人脈', color: '#b56bff', maxBar: 400, icon: '🤝' },
+    { key: 'asset', label: '資産', color: '#ffc21a', maxBar: 400, icon: '💰' },
+    { key: 'guts',  label: '胆力', color: '#ff4d6d', maxBar: 400, icon: '🔥' },
+    { key: 'luck',  label: '豪運', color: '#2be4ea', maxBar: 400, icon: '🎲' }
+  ];
+
+  var STAT_MAP = {};
+  for (var si = 0; si < STATS.length; si++) {
+    STAT_MAP[STATS[si].key] = STATS[si];
+  }
+
+  var RARITIES = [
+    { tier: 0, ribbon: '並', name: 'ノーマル', color: '#e9e7dc' },
+    { tier: 1, ribbon: '緑', name: 'グッド',   color: '#22d67a' },
+    { tier: 2, ribbon: '青', name: 'チャンス', color: '#3d8bff' },
+    { tier: 3, ribbon: '赤', name: '激アツ',   color: '#ff2f52' },
+    { tier: 4, ribbon: '金', name: '覚醒',     color: '#ffc21a' },
+    { tier: 5, ribbon: '虹', name: '伝説確定', color: '#ffffff' }
+  ];
+
+  // 60+ tiles distributed across tiers 0..5
+  var TILES = [
+    // --- Tier 0 (並): 14 tiles ---
+    { id: 't0_minutes',  tier: 0, title: '議事録職人になる',       gains: { skill: 5, guts: 2 } },
+    { id: 't0_excel',    tier: 0, title: 'Excel方眼紙と格闘',     gains: { skill: 4, guts: 4 } },
+    { id: 't0_bento',    tier: 0, title: '地道な自炊で節約',       gains: { asset: 6 } },
+    { id: 't0_commute',  tier: 0, title: '満員電車に耐え抜く',     gains: { guts: 6 } },
+    { id: 't0_showa',    tier: 0, title: '昭和上司と2軒目ハシゴ',  gains: { net: 5, guts: 3 } },
+    { id: 't0_chill',    tier: 0, title: '放任上司で定時退社',     gains: { luck: 4, asset: 3 } },
+    { id: 't0_phone',    tier: 0, title: '電話番と郵便仕分け',     gains: { sales: 4, net: 2 } },
+    { id: 't0_hell',     tier: 0, title: '地獄の火消し部署配属',   gains: { guts: 7, skill: 2 } },
+    { id: 't0_crusher',  tier: 0, title: 'クラッシャー上司に耐える', gains: { guts: 8 } },
+    { id: 't0_coldcall', tier: 0, title: '飛び込み営業100本ノック', gains: { sales: 5, guts: 4 } },
+    { id: 't0_sedori',   tier: 0, title: '週末せどりで初売上',     gains: { asset: 5, sales: 3 }, chainGroup: 'side', chainOrder: 1 },
+    { id: 't0_book',     tier: 0, title: 'ビジネス書を積読する',   gains: { skill: 4, luck: 2 } },
+    { id: 't0_lunch',    tier: 0, title: '同期と愚痴ランチ会',     gains: { net: 5, luck: 2 } },
+    { id: 't0_manual',   tier: 0, title: '謎の社内マニュアル熟読', gains: { skill: 5, sales: 2 } },
+
+    // --- Tier 1 (緑): 12 tiles ---
+    { id: 't1_nisa',     tier: 1, title: '新NISA積立スタート',     gains: { asset: 12, luck: 3 }, chainGroup: 'invest', chainOrder: 1 },
+    { id: 't1_furusato', tier: 1, title: 'ふるさと納税フル活用',   gains: { asset: 10, skill: 3 } },
+    { id: 't1_side5',    tier: 1, title: 'スキル副業で月5万達成',  gains: { asset: 9, skill: 6 }, chainGroup: 'side', chainOrder: 2 },
+    { id: 't1_toeic',    tier: 1, title: 'TOEIC 800点突破',        gains: { skill: 11, luck: 3 } },
+    { id: 't1_client',   tier: 1, title: '顧客から名指しで感謝',   gains: { sales: 11, net: 4 } },
+    { id: 't1_kaizen',   tier: 1, title: '業務マクロで残業半減',   gains: { skill: 12, asset: 2 } },
+    { id: 't1_petit',    tier: 1, title: 'SNSプチ炎上を即鎮火',    gains: { guts: 10, net: 5 } },
+    { id: 't1_mentor',   tier: 1, title: '他部署の先輩と意気投合', gains: { net: 11, sales: 3 } },
+    { id: 't1_agent',    tier: 1, title: '転職エージェントと面談', gains: { net: 8, luck: 6 } },
+    { id: 't1_present',  tier: 1, title: '役員プレゼンが無事通過', gains: { sales: 9, skill: 6 } },
+    { id: 't1_health',   tier: 1, title: 'ジム通いで体力全回復',   gains: { guts: 12, luck: 2 } },
+    { id: 't1_study',    tier: 1, title: '週末の資格試験に一発合格', gains: { skill: 10, guts: 5 } },
+
+    // --- Tier 2 (青): 10 tiles ---
+    { id: 't2_compe',    tier: 2, title: '大型社内コンペに勝利',   gains: { skill: 14, sales: 10 } },
+    { id: 't2_dm',       tier: 2, title: 'ヘッドハンターからDM',   gains: { net: 14, luck: 9 } },
+    { id: 't2_side20',   tier: 2, title: '副業が月20万を突破',     gains: { asset: 16, skill: 8 }, chainGroup: 'side', chainOrder: 3 },
+    { id: 't2_dipbuy',   tier: 2, title: '暴落相場で押し目買い',   gains: { asset: 18, guts: 7 }, chainGroup: 'invest', chainOrder: 2 },
+    { id: 't2_god_boss', tier: 2, title: '神上司のマンツーマン指導', gains: { skill: 16, net: 9 } },
+    { id: 't2_recovery', tier: 2, title: '深夜障害を緊急リカバリー', gains: { skill: 13, guts: 12 } },
+    { id: 't2_referral', tier: 2, title: '同期のリファラル誘い',   gains: { net: 16, sales: 8 } },
+    { id: 't2_bigdeal',  tier: 2, title: '年間トップクラスの大型受注', gains: { sales: 19, asset: 6 } },
+    { id: 't2_ai_tool',  tier: 2, title: 'AIツール導入を全社推進', gains: { skill: 17, luck: 7 } },
+    { id: 't2_blog',     tier: 2, title: '発信記事がバズって案件増', gains: { net: 13, asset: 11 } },
+
+    // --- Tier 3 (赤): 10 tiles ---
+    { id: 't3_mvp',      tier: 3, title: '全社MVPを受賞！',        gains: { skill: 22, sales: 18 } },
+    { id: 't3_gaishi',   tier: 3, title: '外資系から高年俸オファー', gains: { asset: 22, skill: 16 } },
+    { id: 't3_side_over',tier: 3, title: '副業が本業年収を超えた', gains: { asset: 28, luck: 10 }, chainGroup: 'side', chainOrder: 4 },
+    { id: 't3_god_apology', tier: 3, title: '大炎上を神謝罪で逆転信頼', gains: { guts: 24, net: 18 } },
+    { id: 't3_micro',    tier: 3, title: 'マイクロ法人設立で大節税', gains: { asset: 26, skill: 14 }, chainGroup: 'side', chainOrder: 5 },
+    { id: 't3_ai_10x',   tier: 3, title: 'AI自動化で生産性10倍',   gains: { skill: 26, sales: 14 } },
+    { id: 't3_head_pm',  tier: 3, title: '社長直轄プロジェクト統括', gains: { net: 22, skill: 18 } },
+    { id: 't3_rsu',      tier: 3, title: '自社株RSUが2倍に高騰',   gains: { asset: 26, luck: 14 } },
+    { id: 't3_scout',    tier: 3, title: '競合他社から幹部招聘',   gains: { sales: 20, net: 20 } },
+    { id: 't3_lucky',    tier: 3, title: '奇跡の大型案件が棚ぼた成約', gains: { sales: 22, luck: 18 } },
+
+    // --- Tier 4 (金): 8 tiles ---
+    { id: 't4_rightarm', tier: 4, title: '伝説の役員の右腕に抜擢', gains: { net: 34, skill: 28, guts: 12 } },
+    { id: 't4_viral',    tier: 4, title: '自社サービスがXで万バズ',  gains: { sales: 36, luck: 24, asset: 18 } },
+    { id: 't4_vc',       tier: 4, title: 'VCから大型資金調達に成功', gains: { asset: 40, net: 26, guts: 12 } },
+    { id: 't4_tenbagger',tier: 4, title: 'テンバガー株を引き当てる', gains: { asset: 48, luck: 30 } },
+    { id: 't4_alumni',   tier: 4, title: '役員クラスで華麗に出戻り', gains: { sales: 30, net: 30, asset: 20 } },
+    { id: 't4_ma',       tier: 4, title: '事業売却M&Aで数億円確定', gains: { asset: 46, sales: 22, luck: 14 } },
+    { id: 't4_global',   tier: 4, title: '世界的外資の本社から抜擢', gains: { skill: 38, net: 28, asset: 16 } },
+    { id: 't4_advisor',  tier: 4, title: '複数社の顧問オファー殺到', gains: { net: 34, asset: 30, skill: 16 } },
+
+    // --- Tier 5 (虹): 6 tiles ---
+    { id: 't5_fire',     tier: 5, title: '資産1億円・FIRE確定ランプ', gains: { asset: 85, luck: 45, guts: 20 } },
+    { id: 't5_unicorn',  tier: 5, title: 'ユニコーン創業の閃き',     gains: { skill: 55, sales: 50, asset: 45 } },
+    { id: 't5_legend',   tier: 5, title: '時代を動かす革命児',       gains: { skill: 50, net: 50, guts: 40, luck: 20 } },
+    { id: 't5_ipo',      tier: 5, title: '東証上場の鐘を鳴らす予兆', gains: { asset: 70, net: 45, sales: 35 } },
+    { id: 't5_ceo',      tier: 5, title: '次期社長の指名を受ける',   gains: { net: 60, sales: 45, guts: 40 } },
+    { id: 't5_miracle',  tier: 5, title: '6,700万分の1の天命覚醒',  gains: { skill: 40, sales: 40, net: 40, asset: 40 } }
+  ];
+
+  var LADDERS = {
+    exam28: [
+      { index: 0, tier: 0, minScore: 0,   name: 'ブラック現場残留',             bonusStats: { guts: 12 },              atariBonus: 0,     goldBonus: 0 },
+      { index: 1, tier: 0, minScore: 210, name: '中堅企業・現場主任',           bonusStats: { skill: 12, guts: 8 },    atariBonus: 0.004, goldBonus: 0 },
+      { index: 2, tier: 1, minScore: 290, name: '優良メーカー・主力社員',       bonusStats: { skill: 16, asset: 12 },  atariBonus: 0.008, goldBonus: 0.01 },
+      { index: 3, tier: 2, minScore: 375, name: 'メガベンチャー・リーダー',     bonusStats: { skill: 20, sales: 16 },  atariBonus: 0.012, goldBonus: 0.02 },
+      { index: 4, tier: 3, minScore: 470, name: '日系大手・花形企画エース',     bonusStats: { skill: 24, net: 20 },    atariBonus: 0.016, goldBonus: 0.03 },
+      { index: 5, tier: 3, minScore: 580, name: 'ハイクラス転職・年収900万',    bonusStats: { asset: 26, sales: 22 },  atariBonus: 0.020, goldBonus: 0.04 },
+      { index: 6, tier: 4, minScore: 720, name: '外資系エリート移籍',           bonusStats: { asset: 34, skill: 28 },  atariBonus: 0.024, goldBonus: 0.06 },
+      { index: 7, tier: 5, minScore: 950, name: '20代事業部長＆副業長者',       bonusStats: { asset: 42, net: 34 },    atariBonus: 0.030, goldBonus: 0.08 }
+    ],
+
+    exam40: [
+      { index: 0, tier: 0, minScore: 0,    name: '万年平社員・窓際危機',         bonusStats: { guts: 14 },              atariBonus: 0,     goldBonus: 0 },
+      { index: 1, tier: 0, minScore: 480,  name: '現場係長・マイペース派',       bonusStats: { skill: 14, asset: 10 },  atariBonus: 0.005, goldBonus: 0 },
+      { index: 2, tier: 1, minScore: 620,  name: '優良企業・課長',               bonusStats: { skill: 18, net: 14 },    atariBonus: 0.010, goldBonus: 0.02 },
+      { index: 3, tier: 2, minScore: 780,  name: '高単価フリーランス独立',       bonusStats: { skill: 24, asset: 22 },  atariBonus: 0.014, goldBonus: 0.03 },
+      { index: 4, tier: 3, minScore: 960,  name: '大手部長・年収1,300万',        bonusStats: { net: 26, asset: 28 },    atariBonus: 0.018, goldBonus: 0.04 },
+      { index: 5, tier: 4, minScore: 1160, name: '副業法人オーナー＆本業幹部',   bonusStats: { asset: 36, sales: 26 },  atariBonus: 0.022, goldBonus: 0.06 },
+      { index: 6, tier: 4, minScore: 1400, name: '外資ディレクター＆準富裕層',   bonusStats: { asset: 42, net: 32 },    atariBonus: 0.026, goldBonus: 0.08 },
+      { index: 7, tier: 5, minScore: 1720, name: '最年少執行役員・連続起業家',   bonusStats: { asset: 55, net: 45 },    atariBonus: 0.032, goldBonus: 0.10 }
+    ],
+
+    examFinal: [
+      {
+        index: 0, tier: 0, minScore: 0,
+        id: 'burnout', name: '炎上・燃え尽き退場…',
+        rankTitle: '波乱の旅人', stampText: '退場',
+        epitaph: '転んでもただでは起きない。この経験が次の人生を照らす。'
+      },
+      {
+        index: 1, tier: 0, minScore: 870,
+        id: 'survivor', name: 'ギリギリ定年サバイバー',
+        rankTitle: '現場の生き証人', stampText: '完走',
+        epitaph: 'どんな荒波にもしがみつき、最後まで社会人人生を走り切った。'
+      },
+      {
+        index: 2, tier: 0, minScore: 935,
+        id: 'ordinary', name: '平凡だけど平和な会社員',
+        rankTitle: '堅実なる市民', stampText: '堅実',
+        epitaph: '派手な出世はなくとも、日常の小さな幸せを守り抜いた人生。'
+      },
+      {
+        index: 3, tier: 1, minScore: 990,
+        id: 'window', name: '最強の定時退社・窓際貴族',
+        rankTitle: '定時退社の賢者', stampText: '認定',
+        epitaph: '出世レースを優雅に降り、心身の自由とプライベートの王となった。'
+      },
+      {
+        index: 4, tier: 1, minScore: 1120,
+        id: 'manager', name: '勤め上げた優良企業課長',
+        rankTitle: '組織の要石', stampText: '認定',
+        epitaph: '現場と経営の板挟みを乗りこなし、仲間に慕われた名中間管理職。'
+      },
+      {
+        index: 5, tier: 2, minScore: 1260,
+        id: 'dual_worker', name: '副業二刀流のスマート社員',
+        rankTitle: '複業の達人', stampText: '認定',
+        epitaph: '会社の看板に依存せず、複数の収入柱で令和を軽やかに生き抜いた。'
+      },
+      {
+        index: 6, tier: 2, minScore: 1410,
+        id: 'freelance', name: '孤高のスーパーフリーランス',
+        rankTitle: '一匹狼のプロ', stampText: '独立',
+        epitaph: '肩書きを捨て、己の腕一本で市場から指名され続けた自由人。'
+      },
+      {
+        index: 7, tier: 3, minScore: 1580,
+        id: 'director', name: '大企業部長＆悠々自適の老後',
+        rankTitle: '王道の成功者', stampText: '栄達',
+        epitaph: '確かな実力と人望で組織の中枢を担い、豊かな晩年を迎えた。'
+      },
+      {
+        index: 8, tier: 3, minScore: 1770,
+        id: 'executive', name: '経営中枢！エリート執行役員',
+        rankTitle: '百戦錬磨の重役', stampText: '重役',
+        epitaph: '幾多の修羅場を勝ち抜き、企業の舵を取るトップ層へと登り詰めた。'
+      },
+      {
+        index: 9, tier: 4, minScore: 1990,
+        id: 'president', name: '伝説のサラリーマン社長',
+        rankTitle: '組織の頂点', stampText: '頂点',
+        epitaph: '平社員の配属ガチャから始まり、ついに組織のトップに君臨した。'
+      },
+      {
+        index: 10, tier: 4, minScore: 2260,
+        id: 'fire_master', name: '純資産1億円！完全FIRE達成者',
+        rankTitle: '経済的自立の覇者', stampText: '自由',
+        epitaph: '労働の義務を卒業し、人生のすべての時間を自分の手に取り戻した。'
+      },
+      {
+        index: 11, tier: 5, minScore: 2650,
+        id: 'unicorn_ceo', name: '時価総額1000億！ユニコーン創業者',
+        rankTitle: '6,700万分の1の伝説', stampText: '伝説',
+        epitaph: '配属ガチャの記憶すら伝説の序章。時代そのものを塗り替えた革命児。'
+      }
+    ]
+  };
+
+  CareerSlot.DATA = {
+    SETTINGS: SETTINGS,
+    RUSH_CONT: RUSH_CONT,
+    TURNS: TURNS,
+    STATS: STATS,
+    STAT_MAP: STAT_MAP,
+    RARITIES: RARITIES,
+    TILES: TILES,
+    LADDERS: LADDERS
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+
+(function (root) {
+  'use strict';
+
+  var CareerSlot = (root.CareerSlot = root.CareerSlot || {});
+
+  var ctx = null;
+  var enabled = true;
+
+  function ensureCtx() {
+    if (!enabled) return null;
+    try {
+      if (!ctx) {
+        var AudioCtx = root.AudioContext || root.webkitAudioContext;
+        if (AudioCtx) ctx = new AudioCtx();
+      }
+      if (ctx && ctx.state === 'suspended' && ctx.resume) {
+        ctx.resume();
+      }
+      return ctx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function tone(freq, dur, type, vol, delay, slideTo) {
+    var c = ensureCtx();
+    if (!c) return;
+    try {
+      var now = c.currentTime + (delay || 0);
+      var osc = c.createOscillator();
+      var gain = c.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + dur);
+      }
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(vol || 0.08, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    } catch (e) {
+      // Ignore audio failures
+    }
+  }
+
+  function setEnabled(flag) {
+    enabled = !!flag;
+  }
+
+  function isEnabled() {
+    return enabled;
+  }
+
+  function playSpinStart() {
+    tone(260, 0.09, 'triangle', 0.08, 0, 520);
+    tone(520, 0.12, 'sine', 0.06, 0.05, 780);
+  }
+
+  function playSpinTick() {
+    tone(420, 0.035, 'square', 0.025, 0);
+  }
+
+  function playReelStop(tier) {
+    if (tier <= 0) {
+      tone(190, 0.07, 'triangle', 0.08, 0, 140);
+    } else if (tier === 1) {
+      tone(523.25, 0.12, 'triangle', 0.09, 0);
+      tone(659.25, 0.14, 'sine', 0.07, 0.04);
+    } else if (tier === 2) {
+      tone(587.33, 0.12, 'triangle', 0.09, 0);
+      tone(880, 0.16, 'sine', 0.08, 0.04);
+    } else if (tier === 3) {
+      tone(140, 0.18, 'sawtooth', 0.09, 0, 70);
+      tone(659.25, 0.22, 'triangle', 0.10, 0.02);
+      tone(987.77, 0.24, 'sine', 0.09, 0.06);
+    } else if (tier === 4) {
+      tone(110, 0.22, 'sawtooth', 0.11, 0, 60);
+      tone(783.99, 0.25, 'triangle', 0.11, 0.02);
+      tone(1046.5, 0.30, 'sine', 0.10, 0.07);
+      tone(1318.5, 0.32, 'sine', 0.08, 0.12);
+    } else {
+      // Tier 5 Rainbow
+      tone(100, 0.28, 'sawtooth', 0.12, 0, 55);
+      var notes = [784, 988, 1175, 1568, 2093];
+      for (var i = 0; i < notes.length; i++) {
+        tone(notes[i], 0.35, 'sine', 0.09, i * 0.045);
+      }
+    }
+  }
+
+  function playLineMatch(mult) {
+    if (mult >= 5) {
+      var notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+      for (var i = 0; i < notes.length; i++) {
+        tone(notes[i], 0.26, 'triangle', 0.09, i * 0.05);
+      }
+    } else {
+      tone(659.25, 0.14, 'triangle', 0.09, 0);
+      tone(880, 0.16, 'triangle', 0.09, 0.07);
+      tone(1174.66, 0.22, 'sine', 0.09, 0.14);
+    }
+  }
+
+  function playRevival() {
+    tone(110, 0.28, 'sawtooth', 0.11, 0, 220);
+    tone(523.25, 0.18, 'square', 0.07, 0.12);
+    tone(783.99, 0.20, 'square', 0.07, 0.22);
+    tone(1046.5, 0.35, 'triangle', 0.11, 0.32);
+  }
+
+  function playCutin(tier) {
+    if (tier >= 5) {
+      tone(130, 0.28, 'sawtooth', 0.12, 0, 520);
+      tone(1046.5, 0.32, 'sine', 0.10, 0.06);
+      tone(1567.98, 0.36, 'sine', 0.10, 0.12);
+    } else {
+      tone(160, 0.22, 'sawtooth', 0.10, 0, 420);
+      tone(880, 0.24, 'triangle', 0.09, 0.06);
+    }
+  }
+
+  function playLadderTick(ratio) {
+    var freq = 320 + ratio * 520;
+    tone(freq, 0.06, 'triangle', 0.07, 0);
+  }
+
+  function playHanko(isHigh) {
+    tone(95, 0.18, 'sawtooth', 0.13, 0, 48);
+    tone(180, 0.12, 'triangle', 0.11, 0.01, 70);
+    if (isHigh) {
+      tone(783.99, 0.24, 'sine', 0.09, 0.08);
+      tone(1046.5, 0.34, 'sine', 0.09, 0.15);
+    }
+  }
+
+  function playCertificateFanfare(tier) {
+    var base = tier >= 4 ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [440, 554.37, 659.25, 880];
+    for (var i = 0; i < base.length; i++) {
+      tone(base[i], 0.36, 'triangle', 0.09, i * 0.09);
+    }
+  }
+
+  CareerSlot.Sound = {
+    setEnabled: setEnabled,
+    isEnabled: isEnabled,
+    playSpinStart: playSpinStart,
+    playSpinTick: playSpinTick,
+    playReelStop: playReelStop,
+    playLineMatch: playLineMatch,
+    playRevival: playRevival,
+    playCutin: playCutin,
+    playLadderTick: playLadderTick,
+    playHanko: playHanko,
+    playCertificateFanfare: playCertificateFanfare
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+
+(function (root) {
+  'use strict';
+
+  var CareerSlot = (root.CareerSlot = root.CareerSlot || {});
+
+  function weightedSettingPick(settings) {
+    var total = 0;
+    for (var i = 0; i < settings.length; i++) {
+      total += settings[i].weight;
+    }
+    var r = Math.random() * total;
+    var acc = 0;
+    for (var j = 0; j < settings.length; j++) {
+      acc += settings[j].weight;
+      if (r <= acc) return settings[j];
+    }
+    return settings[0];
+  }
+
+  function shuffleArray(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function getSettingInfo(level) {
+    var list = CareerSlot.DATA.SETTINGS;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].level === level) return list[i];
+    }
+    return list[0];
+  }
+
+  function createGame() {
+    var settingObj = weightedSettingPick(CareerSlot.DATA.SETTINGS);
+    return {
+      setting: settingObj.level,
+      stats: {
+        skill: 10,
+        sales: 10,
+        net: 10,
+        asset: 10,
+        guts: 10,
+        luck: 10
+      },
+      turnIndex: 0,
+      turns: CareerSlot.DATA.TURNS.slice(),
+      inRush: false,
+      rushStreak: 0,
+      rushMaxTier: 0,
+      maxRush: 0,
+      atariCount: 0,
+      atariBonus: 0,
+      goldBonus: 0,
+      counts: {
+        red: 0,
+        gold: 0,
+        rainbow: 0
+      },
+      guarantees: {
+        exam28: false,
+        exam40: false,
+        examFinal: false
+      },
+      rainbowTurns: [],
+      career28: null,
+      career40: null,
+      finalResult: null,
+      extensionsUsed: 0,
+      chainProgress: {},
+      achievements: [],
+      history: [],
+      finished: false
+    };
+  }
+
+  function getTotalPower(state) {
+    var s = state.stats;
+    return s.skill + s.sales + s.net + s.asset + s.guts + s.luck;
+  }
+
+  function pickTileByTier(tier, state, usedIds) {
+    var all = CareerSlot.DATA.TILES;
+    var candidates = [];
+    for (var i = 0; i < all.length; i++) {
+      var t = all[i];
+      if (t.tier !== tier) continue;
+      if (usedIds && usedIds.indexOf(t.id) !== -1) continue;
+      if (t.chainGroup) {
+        var curOrder = state.chainProgress[t.chainGroup] || 0;
+        if (t.chainOrder < curOrder) continue;
+      }
+      candidates.push(t);
+    }
+
+    if (candidates.length === 0) {
+      for (var j = 0; j < all.length; j++) {
+        if (all[j].tier === tier && (!usedIds || usedIds.indexOf(all[j].id) === -1)) {
+          candidates.push(all[j]);
+        }
+      }
+    }
+
+    if (candidates.length === 0) {
+      for (var k = 0; k < all.length; k++) {
+        if (all[k].tier === tier) candidates.push(all[k]);
+      }
+    }
+
+    var picked = candidates[Math.floor(Math.random() * candidates.length)];
+    if (usedIds && picked) usedIds.push(picked.id);
+    if (picked && picked.chainGroup) {
+      var prev = state.chainProgress[picked.chainGroup] || 0;
+      if (picked.chainOrder > prev) {
+        state.chainProgress[picked.chainGroup] = picked.chainOrder;
+      }
+    }
+    return picked;
+  }
+
+  function rollNormalTier() {
+    var r = Math.random();
+    if (r < 0.58) return 0;
+    if (r < 0.87) return 1;
+    return 2;
+  }
+
+  function rollAtariTopTier(settingObj, goldBonus) {
+    var redW = Math.max(25, settingObj.atariTiers[0] - Math.round((goldBonus || 0) * 100));
+    var goldW = settingObj.atariTiers[1] + Math.round((goldBonus || 0) * 65);
+    var rainW = settingObj.atariTiers[2] + Math.round((goldBonus || 0) * 35);
+    var total = redW + goldW + rainW;
+    var r = Math.random() * total;
+    if (r < redW) return 3;
+    if (r < redW + goldW) return 4;
+    return 5;
+  }
+
+  function rollHighCount() {
+    var r = Math.random() * 100;
+    if (r < 32) return 2;
+    if (r < 62) return 3;
+    if (r < 82) return 4;
+    if (r < 94) return 5;
+    return 6;
+  }
+
+  function spinTurn(state) {
+    if (state.finished || state.turnIndex >= state.turns.length) {
+      return null;
+    }
+
+    var DATA = CareerSlot.DATA;
+    var curIdx = state.turnIndex;
+    var turn = state.turns[curIdx];
+    var settingObj = getSettingInfo(state.setting);
+
+    var isAtari = false;
+    if (state.inRush) {
+      var contRate = DATA.RUSH_CONT[state.rushMaxTier] || 0.52;
+      isAtari = Math.random() < contRate;
+    } else {
+      var hitRate = Math.min(0.45, settingObj.atariRate + state.atariBonus);
+      isAtari = Math.random() < hitRate;
+    }
+
+    var usedIds = [];
+    var tiers = [];
+    var topTier = 0;
+    var isRevival = false;
+
+    if (!isAtari) {
+      state.inRush = false;
+      state.rushStreak = 0;
+      state.rushMaxTier = 0;
+      for (var i = 0; i < 6; i++) {
+        var nt = rollNormalTier();
+        tiers.push(nt);
+        if (nt > topTier) topTier = nt;
+      }
+    } else {
+      state.atariCount += 1;
+      topTier = rollAtariTopTier(settingObj, state.goldBonus);
+      var highCount = rollHighCount();
+
+      tiers.push(topTier);
+      for (var h = 1; h < highCount; h++) {
+        var subTier = 3 + Math.floor(Math.random() * (topTier - 3 + 1));
+        tiers.push(subTier);
+      }
+      while (tiers.length < 6) {
+        tiers.push(rollNormalTier());
+      }
+      shuffleArray(tiers);
+
+      state.rushStreak += 1;
+      state.inRush = true;
+      if (state.rushStreak > state.maxRush) state.maxRush = state.rushStreak;
+      if (topTier > state.rushMaxTier) state.rushMaxTier = topTier;
+
+      if (topTier >= 4 && state.rushStreak === 1) {
+        var revChance = topTier === 5 ? 0.45 : 0.20;
+        if (Math.random() < revChance) {
+          isRevival = true;
+        }
+      }
+    }
+
+    var fakeCells = null;
+    if (isRevival) {
+      fakeCells = [];
+      var fakeIds = [];
+      for (var f = 0; f < 6; f++) {
+        fakeCells.push({
+          tile: pickTileByTier(0, state, fakeIds),
+          tier: 0,
+          mult: 1
+        });
+      }
+    }
+
+    var row0Match = tiers[0] === tiers[1] && tiers[1] === tiers[2];
+    var row1Match = tiers[3] === tiers[4] && tiers[4] === tiers[5];
+    var fullBoardMatch = row0Match && row1Match && tiers[0] === tiers[3];
+
+    var cells = [];
+    var totalGains = {};
+    var hasRainbowThisTurn = false;
+
+    for (var c = 0; c < 6; c++) {
+      var cellTier = tiers[c];
+      var tile = pickTileByTier(cellTier, state, usedIds);
+      var mult = fullBoardMatch ? 5 : ((c < 3 && row0Match) || (c >= 3 && row1Match) ? 2 : 1);
+
+      var cellGains = {};
+      var gainKeys = Object.keys(tile.gains);
+      for (var g = 0; g < gainKeys.length; g++) {
+        var statKey = gainKeys[g];
+        var val = tile.gains[statKey] * mult;
+        cellGains[statKey] = val;
+        state.stats[statKey] += val;
+        totalGains[statKey] = (totalGains[statKey] || 0) + val;
+      }
+
+      if (cellTier === 3) state.counts.red += 1;
+      else if (cellTier === 4) state.counts.gold += 1;
+      else if (cellTier === 5) {
+        state.counts.rainbow += 1;
+        hasRainbowThisTurn = true;
+      }
+
+      cells.push({
+        index: c,
+        tile: tile,
+        tier: cellTier,
+        mult: mult,
+        gains: cellGains
+      });
+    }
+
+    if (hasRainbowThisTurn) {
+      if (state.rainbowTurns.indexOf(curIdx) === -1) {
+        state.rainbowTurns.push(curIdx);
+      }
+      if (curIdx <= 3) {
+        state.guarantees.exam28 = true;
+      } else {
+        if (curIdx <= 7) state.guarantees.exam40 = true;
+        state.guarantees.examFinal = true;
+      }
+    }
+
+    state.turnIndex += 1;
+    state.history.push({
+      turnIndex: curIdx,
+      label: turn.label,
+      isAtari: isAtari,
+      topTier: topTier,
+      rushStreak: state.rushStreak,
+      fullBoardMatch: fullBoardMatch,
+      rowMatch: row0Match || row1Match
+    });
+
+    return {
+      turnIndex: curIdx,
+      turn: turn,
+      isAtari: isAtari,
+      topTier: topTier,
+      isRevival: isRevival,
+      fakeCells: fakeCells,
+      cells: cells,
+      row0Match: row0Match,
+      row1Match: row1Match,
+      fullBoardMatch: fullBoardMatch,
+      totalGains: totalGains,
+      rushStreak: state.rushStreak,
+      triggersExam: turn.exam || null,
+      examTitle: turn.examTitle || null
+    };
+  }
+
+  function evaluateExam(state, examKey) {
+    var ladder = CareerSlot.DATA.LADDERS[examKey];
+    var s = state.stats;
+    var rawPower = s.skill + s.sales + s.net + s.asset + s.guts * 0.55 + s.luck * (0.25 + Math.random() * 1.05);
+    var examScore = Math.round(rawPower * (0.95 + Math.random() * 0.10));
+
+    var naturalIndex = 0;
+    for (var i = 0; i < ladder.length; i++) {
+      if (examScore >= ladder[i].minScore) {
+        naturalIndex = i;
+      }
+    }
+
+    var minGuaranteed = 0;
+    if (state.guarantees[examKey]) {
+      if (examKey === 'exam28') minGuaranteed = 6;
+      else if (examKey === 'exam40') minGuaranteed = 6;
+      else if (examKey === 'examFinal') minGuaranteed = 10;
+    }
+
+    var finalIndex = Math.max(naturalIndex, minGuaranteed);
+    var rainbowTriggered = state.guarantees[examKey] && naturalIndex < minGuaranteed;
+    var finalRung = ladder[finalIndex];
+
+    var appliedBonus = {};
+    if (examKey === 'exam28' || examKey === 'exam40') {
+      if (finalRung.bonusStats) {
+        var bKeys = Object.keys(finalRung.bonusStats);
+        for (var b = 0; b < bKeys.length; b++) {
+          var bk = bKeys[b];
+          var bv = finalRung.bonusStats[bk];
+          state.stats[bk] += bv;
+          appliedBonus[bk] = bv;
+        }
+      }
+      state.atariBonus += finalRung.atariBonus || 0;
+      state.goldBonus += finalRung.goldBonus || 0;
+
+      if (examKey === 'exam28') {
+        state.career28 = finalRung;
+      } else {
+        state.career40 = finalRung;
+      }
+      if (rainbowTriggered) {
+        state.achievements.push(examKey === 'exam28' ? '28歳審査で虹実績が発動！' : '40歳審査で虹実績が発動！');
+      }
+    } else if (examKey === 'examFinal') {
+      state.finalResult = finalRung;
+      if (rainbowTriggered) {
+        state.achievements.push('最終審査で「虹は裏切らない」が発動！');
+      }
+    }
+
+    return {
+      examKey: examKey,
+      examScore: examScore,
+      ladder: ladder,
+      naturalIndex: naturalIndex,
+      finalIndex: finalIndex,
+      finalRung: finalRung,
+      rainbowTriggered: rainbowTriggered,
+      appliedBonus: appliedBonus,
+      canExtend: examKey === 'examFinal' && state.extensionsUsed < 2 && finalIndex < ladder.length - 1
+    };
+  }
+
+  function startExtension(state) {
+    if (state.extensionsUsed >= 2 || state.finished) return false;
+    state.extensionsUsed += 1;
+    state.finalResult = null;
+    state.turns.push({
+      label: '挑' + state.extensionsUsed,
+      sub: '起業・再挑戦',
+      phase: 'ext',
+      exam: 'examFinal',
+      examTitle: '起業再挑戦・最終キャリア審査'
+    });
+    return true;
+  }
+
+  function finalizeGame(state) {
+    if (!state.finalResult) {
+      var evalRes = evaluateExam(state, 'examFinal');
+      state.finalResult = evalRes.finalRung;
+    }
+    state.finished = true;
+
+    var finalRung = state.finalResult;
+    var totalPower = getTotalPower(state);
+    var achievements = state.achievements.slice();
+    if (state.counts.rainbow > 0) achievements.push('虹図柄 ×' + state.counts.rainbow);
+    if (state.counts.gold > 0) achievements.push('金図柄 ×' + state.counts.gold);
+    if (state.maxRush >= 3) achievements.push('最大 ' + state.maxRush + '連RUSH');
+    if (state.extensionsUsed > 0) achievements.push('起業・再挑戦 ' + state.extensionsUsed + '年');
+
+    var c28 = state.career28 ? state.career28.name : '―';
+    var c40 = state.career40 ? state.career40.name : '―';
+    var shareText = [
+      '【社会人人生スロット】',
+      '最終到達：' + finalRung.name + '（' + finalRung.rankTitle + '）',
+      '28歳：' + c28 + ' / 40歳：' + c40,
+      '市場価値：' + totalPower + '（虹' + state.counts.rainbow + '・金' + state.counts.gold + '・最大' + state.maxRush + '連RUSH）',
+      '初期設定：' + state.setting,
+      '#社会人人生スロット #キャリアゲーム'
+    ].join('\n');
+
+    return {
+      finalRung: finalRung,
+      career28: state.career28,
+      career40: state.career40,
+      totalPower: totalPower,
+      setting: state.setting,
+      counts: state.counts,
+      maxRush: state.maxRush,
+      extensionsUsed: state.extensionsUsed,
+      achievements: achievements,
+      shareText: shareText
+    };
+  }
+
+  CareerSlot.Engine = {
+    createGame: createGame,
+    getTotalPower: getTotalPower,
+    spinTurn: spinTurn,
+    evaluateExam: evaluateExam,
+    startExtension: startExtension,
+    finalizeGame: finalizeGame
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+
+(function (root) {
+  'use strict';
+
+  var STORAGE_KEY = 'careerSlot_v1';
+
+  var ui = {
+    game: null,
+    spinning: false,
+    fxMode: true,
+    soundOn: true,
+    lastCert: null,
+    pendingExamResult: null,
+    particles: [],
+    particleRaf: null
+  };
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function loadStorage() {
+    var fallback = {
+      playCount: 0,
+      unlockedFinalIds: [],
+      bestScore: 0,
+      soundOn: true,
+      fxMode: true
+    };
+    try {
+      var raw = root.localStorage ? root.localStorage.getItem(STORAGE_KEY) : null;
+      if (!raw) return fallback;
+      var parsed = JSON.parse(raw);
+      return {
+        playCount: Number(parsed.playCount) || 0,
+        unlockedFinalIds: Array.isArray(parsed.unlockedFinalIds) ? parsed.unlockedFinalIds : [],
+        bestScore: Number(parsed.bestScore) || 0,
+        soundOn: parsed.soundOn !== false,
+        fxMode: parsed.fxMode !== false
+      };
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function saveStorage(data) {
+    try {
+      if (root.localStorage) {
+        root.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      }
+    } catch (e) {
+      // Ignore storage failures
+    }
+  }
+
+  function showToast(msg) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(ui.toastTimer);
+    ui.toastTimer = setTimeout(function () {
+      el.classList.add('hidden');
+    }, 2400);
+  }
+
+  function wait(ms) {
+    return new Promise(function (resolve) {
+      setTimeout(resolve, ms);
+    });
+  }
+
+  // ==========================================
+  // Particles & FX
+  // ==========================================
+  function resizeCanvas() {
+    var cv = $('fx-canvas');
+    if (!cv) return;
+    cv.width = root.innerWidth || 500;
+    cv.height = root.innerHeight || 800;
+  }
+
+  function spawnParticles(count, tier) {
+    if (!ui.fxMode) return;
+    resizeCanvas();
+    var cv = $('fx-canvas');
+    var palette = tier >= 5
+      ? ['#ff2f52', '#ffc21a', '#22d67a', '#3d8bff', '#b56bff', '#ffffff']
+      : (tier === 4 ? ['#fff2a6', '#ffc21a', '#ff9f1a', '#ffffff'] : ['#ff4d6d', '#ff99aa', '#ffe066', '#ffffff']);
+
+    var cx = cv.width / 2;
+    var cy = cv.height * 0.48;
+    for (var i = 0; i < count; i++) {
+      var ang = Math.random() * Math.PI * 2;
+      var spd = 3 + Math.random() * 10;
+      ui.particles.push({
+        x: cx + (Math.random() - 0.5) * 90,
+        y: cy + (Math.random() - 0.5) * 60,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 2.5,
+        size: 3 + Math.random() * 5,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        life: 1.0,
+        decay: 0.016 + Math.random() * 0.015
+      });
+    }
+    if (!ui.particleRaf) {
+      tickParticles();
+    }
+  }
+
+  function tickParticles() {
+    var cv = $('fx-canvas');
+    var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
+    if (!ctx) {
+      ui.particles = [];
+      ui.particleRaf = null;
+      return;
+    }
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    var next = [];
+    for (var i = 0; i < ui.particles.length; i++) {
+      var p = ui.particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.24;
+      p.life -= p.decay;
+      if (p.life > 0) {
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        next.push(p);
+      }
+    }
+    ctx.globalAlpha = 1;
+    ui.particles = next;
+    if (ui.particles.length > 0) {
+      ui.particleRaf = requestAnimationFrame(tickParticles);
+    } else {
+      ui.particleRaf = null;
+    }
+  }
+
+  function triggerFlash() {
+    if (!ui.fxMode) return;
+    var el = $('flash-overlay');
+    el.classList.remove('go');
+    void el.offsetWidth;
+    el.classList.add('go');
+  }
+
+  function triggerShake(heavy) {
+    if (!ui.fxMode) return;
+    var fold = $('fold');
+    var cls = heavy ? 'shake2' : 'shake';
+    fold.classList.remove('shake', 'shake2');
+    void fold.offsetWidth;
+    fold.classList.add(cls);
+  }
+
+  function triggerHitstop(ms) {
+    if (!ui.fxMode) return Promise.resolve();
+    document.body.classList.add('hs');
+    return wait(ms).then(function () {
+      document.body.classList.remove('hs');
+    });
+  }
+
+  function triggerCutin(text, tier) {
+    if (!ui.fxMode) return Promise.resolve();
+    var el = $('cutin');
+    var txt = $('cutin-text');
+    txt.textContent = text;
+    el.className = 'cutin tier-' + Math.max(3, tier);
+    void el.offsetWidth;
+    el.classList.add('active');
+    root.CareerSlot.Sound.playCutin(tier);
+    return wait(820);
+  }
+
+  function updateBgSurge(tier) {
+    var bg = $('bg-surge');
+    bg.className = 'bg-surge';
+    if (ui.fxMode && tier >= 3) {
+      bg.classList.add('tier-' + tier);
+    }
+  }
+
+  // ==========================================
+  // Initial Static Builds
+  // ==========================================
+  function buildLamps() {
+    var targets = [$('lamps-top'), $('lamps-bot')];
+    for (var t = 0; t < targets.length; t++) {
+      var wrap = targets[t];
+      wrap.textContent = '';
+      for (var i = 0; i < 14; i++) {
+        var dot = document.createElement('i');
+        dot.style.setProperty('--i', String(i));
+        wrap.appendChild(dot);
+      }
+    }
+  }
+
+  function buildStatsGrid() {
+    var grid = $('stats-grid');
+    grid.textContent = '';
+    var stats = root.CareerSlot.DATA.STATS;
+
+    for (var i = 0; i < stats.length; i++) {
+      var st = stats[i];
+      var card = document.createElement('div');
+      card.className = 'stat-card';
+      card.id = 'stat-card-' + st.key;
+      card.style.setProperty('--sc', st.color);
+
+      var top = document.createElement('div');
+      top.className = 'stat-card-top';
+
+      var lblWrap = document.createElement('div');
+      lblWrap.className = 'stat-label-wrap';
+
+      var icon = document.createElement('span');
+      icon.className = 'stat-icon';
+      icon.textContent = st.icon;
+
+      var name = document.createElement('span');
+      name.className = 'stat-name';
+      name.textContent = st.label;
+
+      lblWrap.appendChild(icon);
+      lblWrap.appendChild(name);
+
+      var num = document.createElement('strong');
+      num.className = 'stat-num';
+      num.id = 'stat-val-' + st.key;
+      num.textContent = '10';
+
+      top.appendChild(lblWrap);
+      top.appendChild(num);
+
+      var track = document.createElement('div');
+      track.className = 'stat-bar-track';
+
+      var lead = document.createElement('div');
+      lead.className = 'stat-bar-lead';
+      lead.id = 'stat-lead-' + st.key;
+      lead.style.width = '3%';
+
+      var fill = document.createElement('div');
+      fill.className = 'stat-bar-fill';
+      fill.id = 'stat-fill-' + st.key;
+      fill.style.width = '3%';
+
+      track.appendChild(lead);
+      track.appendChild(fill);
+
+      card.appendChild(top);
+      card.appendChild(track);
+      grid.appendChild(card);
+    }
+  }
+
+  function buildIdleReels() {
+    var grid = $('reel-grid');
+    grid.textContent = '';
+    for (var i = 0; i < 6; i++) {
+      var cell = document.createElement('div');
+      cell.className = 'slot-cell idle';
+      cell.textContent = 'READY';
+      grid.appendChild(cell);
+    }
+  }
+
+  // ==========================================
+  // Render HUD & Timeline
+  // ==========================================
+  function renderTimeline() {
+    var g = ui.game;
+    var bar = $('timeline-bar');
+    bar.textContent = '';
+
+    for (var i = 0; i < g.turns.length; i++) {
+      var t = g.turns[i];
+      var wrap = document.createElement('div');
+      wrap.className = 'tl-pill-wrap';
+
+      if (t.exam) {
+        var tri = document.createElement('span');
+        tri.className = 'tl-exam-mark';
+        tri.textContent = '▼';
+        wrap.appendChild(tri);
+      }
+
+      var pill = document.createElement('div');
+      pill.className = 'tl-pill';
+      if (t.phase === 'ext') pill.classList.add('ext');
+      if (i < g.turnIndex) pill.classList.add('done');
+      else if (i === g.turnIndex && !g.finished) pill.classList.add('active');
+      if (g.rainbowTurns.indexOf(i) !== -1) pill.classList.add('kk');
+      pill.textContent = t.label;
+
+      wrap.appendChild(pill);
+      bar.appendChild(wrap);
+    }
+  }
+
+  function renderStats(gains) {
+    var g = ui.game;
+    var stats = root.CareerSlot.DATA.STATS;
+    for (var i = 0; i < stats.length; i++) {
+      var st = stats[i];
+      var val = g.stats[st.key];
+      var pct = Math.min(100, Math.round((val / st.maxBar) * 100));
+
+      $('stat-val-' + st.key).textContent = String(val);
+      $('stat-lead-' + st.key).style.width = pct + '%';
+      $('stat-fill-' + st.key).style.width = pct + '%';
+
+      if (gains && gains[st.key]) {
+        var card = $('stat-card-' + st.key);
+        var pop = document.createElement('span');
+        pop.className = 'stat-pop';
+        pop.textContent = '+' + gains[st.key];
+        card.appendChild(pop);
+        (function (el) {
+          setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 950);
+        })(pop);
+      }
+    }
+
+    $('total-power').textContent = String(root.CareerSlot.Engine.getTotalPower(g));
+    $('strip-28').textContent = '28歳：' + (g.career28 ? g.career28.name : '―');
+    $('strip-40').textContent = '40歳：' + (g.career40 ? g.career40.name : '―');
+  }
+
+  function renderWindowHeader() {
+    var g = ui.game;
+    var cur = g.turns[Math.min(g.turnIndex, g.turns.length - 1)];
+    $('win-age').textContent = cur.label;
+    $('win-sub').textContent = cur.sub;
+
+    var examBadge = $('badge-exam');
+    if (cur.exam) examBadge.classList.remove('hidden');
+    else examBadge.classList.add('hidden');
+
+    var rushBadge = $('badge-rush');
+    var machine = $('slot-machine');
+    if (g.inRush && g.rushStreak > 0) {
+      rushBadge.textContent = 'RUSH ' + g.rushStreak + '連';
+      rushBadge.classList.remove('hidden');
+      machine.classList.add('rush');
+    } else {
+      rushBadge.classList.add('hidden');
+      machine.classList.remove('rush');
+    }
+
+    var spinBtn = $('btn-spin');
+    if (g.finished) {
+      spinBtn.textContent = 'キャリア完了';
+      spinBtn.disabled = true;
+      spinBtn.classList.remove('exam-mode');
+    } else {
+      spinBtn.textContent = cur.label + ' を回す！';
+      spinBtn.disabled = ui.spinning;
+      if (cur.exam) spinBtn.classList.add('exam-mode');
+      else spinBtn.classList.remove('exam-mode');
+    }
+  }
+
+  function renderCellContent(cellEl, cellData) {
+    var rar = root.CareerSlot.DATA.RARITIES[cellData.tier];
+    var STAT_MAP = root.CareerSlot.DATA.STAT_MAP;
+
+    cellEl.className = 'slot-cell stopped t' + cellData.tier;
+    cellEl.textContent = '';
+
+    var rib = document.createElement('span');
+    rib.className = 'rib';
+    rib.textContent = rar.ribbon;
+    cellEl.appendChild(rib);
+
+    if (cellData.mult > 1) {
+      var mult = document.createElement('span');
+      mult.className = 'mult-badge';
+      mult.textContent = '×' + cellData.mult;
+      cellEl.appendChild(mult);
+    }
+
+    var title = document.createElement('div');
+    title.className = 'ct';
+    title.textContent = cellData.tile.title;
+    cellEl.appendChild(title);
+
+    var gainKeys = Object.keys(cellData.gains || cellData.tile.gains);
+    var firstKey = gainKeys[0];
+    if (firstKey) {
+      var stInfo = STAT_MAP[firstKey];
+      var val = cellData.gains ? cellData.gains[firstKey] : cellData.tile.gains[firstKey];
+      var pill = document.createElement('div');
+      pill.className = 'ce';
+      pill.textContent = stInfo.label + ' ';
+      var b = document.createElement('b');
+      b.textContent = '+' + val;
+      pill.appendChild(b);
+      if (gainKeys.length > 1) {
+        var extra = document.createElement('span');
+        extra.textContent = ' 他';
+        pill.appendChild(extra);
+      }
+      cellEl.appendChild(pill);
+    }
+  }
+
+  // ==========================================
+  // Spin Choreography
+  // ==========================================
+  function handleSpin() {
+    if (ui.spinning || !ui.game || ui.game.finished) return;
+    ui.spinning = true;
+    $('btn-spin').disabled = true;
+    $('btn-spin').textContent = '……';
+
+    root.CareerSlot.Sound.playSpinStart();
+
+    var res = root.CareerSlot.Engine.spinTurn(ui.game);
+    if (!res) {
+      ui.spinning = false;
+      return;
+    }
+
+    var cellsEl = $('reel-grid').children;
+    for (var i = 0; i < 6; i++) {
+      cellsEl[i].className = 'slot-cell spinning';
+      cellsEl[i].textContent = '回転中';
+    }
+
+    $('status-ticker').textContent = res.turn.label + '（' + res.turn.sub + '）の運命を抽選中...';
+
+    var stepDelay = ui.fxMode ? 175 : 70;
+    var displayList = res.isRevival ? res.fakeCells : res.cells;
+
+    var chain = wait(ui.fxMode ? 360 : 140);
+
+    // Stop 6 cells sequentially
+    for (var idx = 0; idx < 6; idx++) {
+      (function (cIdx) {
+        chain = chain.then(function () {
+          var cData = displayList[cIdx];
+          renderCellContent(cellsEl[cIdx], cData);
+          root.CareerSlot.Sound.playReelStop(cData.tier);
+          if (cData.tier >= 4 && ui.fxMode) {
+            spawnParticles(24, cData.tier);
+          }
+          return wait(stepDelay);
+        });
+      })(idx);
+    }
+
+    // Fake-out Revival Sequence
+    if (res.isRevival) {
+      chain = chain.then(function () {
+        $('status-ticker').textContent = '……あれ？ 全部ノーマル……？';
+        return wait(ui.fxMode ? 520 : 180);
+      }).then(function () {
+        triggerFlash();
+        triggerShake(true);
+        root.CareerSlot.Sound.playRevival();
+        $('status-ticker').textContent = '⚡ 復活演出発動!! 逆転覚醒!!';
+        for (var k = 0; k < 6; k++) {
+          renderCellContent(cellsEl[k], res.cells[k]);
+        }
+        spawnParticles(75, res.topTier);
+        return triggerCutin(res.topTier >= 5 ? '🌈 復活・虹覚醒!!' : '⚡ 逆転・金覚醒!!', res.topTier);
+      });
+    } else if (res.isAtari) {
+      chain = chain.then(function () {
+        triggerFlash();
+        triggerShake(res.topTier >= 4);
+        updateBgSurge(res.topTier);
+        spawnParticles(res.topTier >= 5 ? 85 : 50, res.topTier);
+        var bannerMsg = res.topTier >= 5
+          ? '🌈 伝説確定!! RUSH ' + res.rushStreak + '連!!'
+          : (res.topTier === 4 ? '✨ 金覚醒!! RUSH ' + res.rushStreak + '連!!' : '🔥 激アツ!! RUSH ' + res.rushStreak + '連!!');
+        return triggerCutin(bannerMsg, res.topTier).then(function () {
+          return triggerHitstop(res.topTier >= 4 ? 190 : 110);
+        });
+      });
+    } else {
+      chain = chain.then(function () {
+        updateBgSurge(0);
+      });
+    }
+
+    // Line match celebration + stat popups
+    chain.then(function () {
+      if (res.fullBoardMatch) {
+        root.CareerSlot.Sound.playLineMatch(5);
+        triggerShake(true);
+        $('status-ticker').textContent = '🌟 全6マス同色そろい ×5!! ステータス爆増!!';
+      } else if (res.row0Match || res.row1Match) {
+        root.CareerSlot.Sound.playLineMatch(2);
+        $('status-ticker').textContent = '✨ 横一列そろい ×2!!' + (res.isAtari ? ' RUSH ' + res.rushStreak + '連継続中！' : '');
+      } else if (res.isAtari) {
+        $('status-ticker').textContent = '🔥 RUSH ' + res.rushStreak + '連突入！次の回転も当たるかも…';
+      } else {
+        $('status-ticker').textContent = 'ふだんは静か。当たりを引けば RUSH 突入！';
+      }
+
+      renderTimeline();
+      renderStats(res.totalGains);
+      renderWindowHeader();
+
+      if (res.triggersExam) {
+        return wait(ui.fxMode ? 650 : 240).then(function () {
+          return runExamLadder(res.triggersExam, res.examTitle);
+        });
+      }
+      return null;
+    }).then(function () {
+      ui.spinning = false;
+      renderWindowHeader();
+    });
+  }
+
+  // ==========================================
+  // Exam Ladder Animation
+  // ==========================================
+  function runExamLadder(examKey, examTitle) {
+    var evalRes = root.CareerSlot.Engine.evaluateExam(ui.game, examKey);
+    ui.pendingExamResult = evalRes;
+
+    $('ladder-title').textContent = examTitle || 'キャリア審査';
+    $('ladder-score').textContent = String(evalRes.examScore);
+    $('ladder-guarantee-banner').classList.add('hidden');
+    $('ladder-actions').classList.add('hidden');
+    $('btn-ladder-extend').classList.add('hidden');
+    $('ladder-result-note').textContent = '適正ポジションを判定中...';
+
+    var list = $('ladder-list');
+    list.textContent = '';
+    for (var i = 0; i < evalRes.ladder.length; i++) {
+      var r = evalRes.ladder[i];
+      var li = document.createElement('li');
+      li.className = 'rung t' + r.tier;
+      li.id = 'rung-' + i;
+
+      var nameSpan = document.createElement('span');
+      nameSpan.textContent = r.name;
+      li.appendChild(nameSpan);
+
+      var minSpan = document.createElement('span');
+      minSpan.style.fontSize = '0.7rem';
+      minSpan.style.opacity = '0.75';
+      minSpan.textContent = r.minScore > 0 ? r.minScore + '〜' : 'BASE';
+      li.appendChild(minSpan);
+
+      list.appendChild(li);
+    }
+
+    $('modal-ladder').classList.remove('hidden');
+
+    var climbIdx = 0;
+    var targetNatural = evalRes.naturalIndex;
+    var climbDelay = ui.fxMode ? 120 : 45;
+
+    function stepClimb(idx, maxIdx) {
+      if (idx > maxIdx) return Promise.resolve();
+      var el = $('rung-' + idx);
+      if (idx > 0) {
+        var prev = $('rung-' + (idx - 1));
+        prev.classList.remove('lit');
+        prev.classList.add('passed');
+      }
+      el.classList.add('lit');
+      root.CareerSlot.Sound.playLadderTick(idx / evalRes.ladder.length);
+      return wait(climbDelay + (idx === maxIdx ? 180 : 0)).then(function () {
+        return stepClimb(idx + 1, maxIdx);
+      });
+    }
+
+    return stepClimb(climbIdx, targetNatural).then(function () {
+      if (evalRes.rainbowTriggered) {
+        $('ladder-guarantee-banner').classList.remove('hidden');
+        triggerFlash();
+        root.CareerSlot.Sound.playRevival();
+        return wait(ui.fxMode ? 550 : 200).then(function () {
+          return stepClimb(targetNatural + 1, evalRes.finalIndex);
+        });
+      }
+      return null;
+    }).then(function () {
+      var finalEl = $('rung-' + evalRes.finalIndex);
+      finalEl.classList.remove('passed');
+      finalEl.classList.add('final-land');
+
+      var hanko = document.createElement('span');
+      hanko.className = 'rung-hanko';
+      hanko.textContent = evalRes.finalRung.stampText || '決定';
+      finalEl.appendChild(hanko);
+
+      root.CareerSlot.Sound.playHanko(evalRes.finalRung.tier >= 3);
+      if (evalRes.finalRung.tier >= 3) {
+        spawnParticles(55, evalRes.finalRung.tier);
+      }
+
+      if (examKey === 'exam28' || examKey === 'exam40') {
+        var bonusText = [];
+        var bk = Object.keys(evalRes.appliedBonus);
+        for (var b = 0; b < bk.length; b++) {
+          bonusText.push(root.CareerSlot.DATA.STAT_MAP[bk[b]].label + '+' + evalRes.appliedBonus[bk[b]]);
+        }
+        $('ladder-result-note').textContent =
+          '「' + evalRes.finalRung.name + '」に決定！（昇格ボーナス: ' + bonusText.join(' / ') + '）';
+        $('btn-ladder-next').textContent = '次のキャリアへ進む →';
+      } else {
+        $('ladder-result-note').textContent =
+          '最終キャリア「' + evalRes.finalRung.name + '」に認定！';
+        $('btn-ladder-next').textContent = 'キャリア証明書を発行する →';
+        if (evalRes.canExtend) {
+          var rem = 2 - ui.game.extensionsUsed;
+          $('btn-ladder-extend').textContent = '退職金を賭けて起業・再挑戦！（残り' + rem + '回）';
+          $('btn-ladder-extend').classList.remove('hidden');
+        }
+      }
+
+      renderStats();
+      $('ladder-actions').classList.remove('hidden');
+    });
+  }
+
+  function handleLadderNext() {
+    if (!ui.pendingExamResult) return;
+    var examKey = ui.pendingExamResult.examKey;
+    $('modal-ladder').classList.add('hidden');
+    ui.pendingExamResult = null;
+
+    if (examKey === 'examFinal') {
+      openCertificate();
+    } else {
+      renderTimeline();
+      renderWindowHeader();
+    }
+  }
+
+  function handleLadderExtend() {
+    if (!ui.game) return;
+    $('modal-ladder').classList.add('hidden');
+    ui.pendingExamResult = null;
+    root.CareerSlot.Engine.startExtension(ui.game);
+    $('status-ticker').textContent = '🔥 起業・再挑戦ルート突入！さらに上を掴み取れ！';
+    renderTimeline();
+    renderWindowHeader();
+  }
+
+  // ==========================================
+  // Certificate & Collection
+  // ==========================================
+  function openCertificate() {
+    var cert = root.CareerSlot.Engine.finalizeGame(ui.game);
+    ui.lastCert = cert;
+
+    var rec = loadStorage();
+    rec.playCount += 1;
+    if (rec.unlockedFinalIds.indexOf(cert.finalRung.id) === -1) {
+      rec.unlockedFinalIds.push(cert.finalRung.id);
+    }
+    if (cert.totalPower > rec.bestScore) {
+      rec.bestScore = cert.totalPower;
+    }
+    saveStorage(rec);
+    updatePlayCounter();
+
+    $('cert-hanko').textContent = cert.finalRung.stampText || '認定';
+    $('cert-rank-badge').textContent = cert.finalRung.name;
+    $('cert-final-name').textContent = cert.finalRung.rankTitle;
+    $('cert-epitaph').textContent = cert.finalRung.epitaph;
+
+    $('cert-28').textContent = cert.career28 ? cert.career28.name : '―';
+    $('cert-40').textContent = cert.career40 ? cert.career40.name : '―';
+    $('cert-power').textContent = String(cert.totalPower);
+    $('cert-record').textContent =
+      '虹' + cert.counts.rainbow + ' / 金' + cert.counts.gold + ' / 赤' + cert.counts.red + ' / 最長' + cert.maxRush + '連';
+    $('cert-achievements').textContent =
+      cert.achievements.length > 0 ? cert.achievements.join('・') : '堅実に完走';
+    $('cert-setting-num').textContent = String(cert.setting);
+
+    // Build 12-dot collection
+    var endings = root.CareerSlot.DATA.LADDERS.examFinal;
+    $('comp-summary').textContent =
+      '最終キャリア図鑑（' + rec.unlockedFinalIds.length + ' / ' + endings.length + ' 解放）';
+    var grid = $('comp-grid');
+    grid.textContent = '';
+    for (var i = 0; i < endings.length; i++) {
+      var e = endings[i];
+      var unlocked = rec.unlockedFinalIds.indexOf(e.id) !== -1;
+      var item = document.createElement('div');
+      item.className = 'comp-item' + (unlocked ? ' unlocked' : '');
+
+      var dot = document.createElement('span');
+      dot.className = 'comp-dot';
+      var lbl = document.createElement('span');
+      lbl.textContent = unlocked ? e.name : '？？？';
+
+      item.appendChild(dot);
+      item.appendChild(lbl);
+      grid.appendChild(item);
+    }
+
+    // Safety delay on replay button to prevent accidental double-tap
+    var replayBtn = $('btn-replay');
+    replayBtn.disabled = true;
+    setTimeout(function () {
+      replayBtn.disabled = false;
+    }, 800);
+
+    $('view-certificate').classList.remove('hidden');
+    updateBgSurge(0);
+    root.CareerSlot.Sound.playCertificateFanfare(cert.finalRung.tier);
+    if (cert.finalRung.tier >= 3) {
+      spawnParticles(90, cert.finalRung.tier);
+    }
+    renderTimeline();
+    renderWindowHeader();
+  }
+
+  function updatePlayCounter() {
+    var rec = loadStorage();
+    $('play-count-text').textContent = 'これまでに ' + rec.playCount.toLocaleString() + ' 回 遊ばれました';
+  }
+
+  function startNewGame() {
+    $('view-certificate').classList.add('hidden');
+    $('modal-ladder').classList.add('hidden');
+    ui.game = root.CareerSlot.Engine.createGame();
+    ui.spinning = false;
+    ui.lastCert = null;
+    ui.pendingExamResult = null;
+    updateBgSurge(0);
+    buildIdleReels();
+    renderTimeline();
+    renderStats();
+    renderWindowHeader();
+    $('status-ticker').textContent = 'ふだんは静か。当たりを引けば RUSH 突入！';
+  }
+
+  function shareToX() {
+    if (!ui.lastCert) return;
+    var url = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(ui.lastCert.shareText);
+    root.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  function copyResult() {
+    if (!ui.lastCert) return;
+    var text = ui.lastCert.shareText;
+    if (root.navigator && root.navigator.clipboard && root.navigator.clipboard.writeText) {
+      root.navigator.clipboard.writeText(text).then(function () {
+        showToast('結果をコピーしました！');
+      }).catch(function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('結果をコピーしました！');
+    } catch (e) {
+      showToast('コピーに失敗しました');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function syncToggleUI() {
+    var sBtn = $('btn-sound');
+    sBtn.textContent = ui.soundOn ? '音：あり' : '音：なし';
+    sBtn.classList.toggle('on', ui.soundOn);
+
+    var fBtn = $('btn-fx');
+    fBtn.textContent = ui.fxMode ? '演出：ド派手' : '演出：ひかえめ';
+    fBtn.classList.toggle('on', ui.fxMode);
+  }
+
+  function bindEvents() {
+    $('btn-spin').addEventListener('click', handleSpin);
+    $('btn-ladder-next').addEventListener('click', handleLadderNext);
+    $('btn-ladder-extend').addEventListener('click', handleLadderExtend);
+    $('btn-replay').addEventListener('click', startNewGame);
+    $('btn-share-x').addEventListener('click', shareToX);
+    $('btn-copy-result').addEventListener('click', copyResult);
+
+    $('btn-sound').addEventListener('click', function () {
+      ui.soundOn = !ui.soundOn;
+      root.CareerSlot.Sound.setEnabled(ui.soundOn);
+      var rec = loadStorage();
+      rec.soundOn = ui.soundOn;
+      saveStorage(rec);
+      syncToggleUI();
+    });
+
+    $('btn-fx').addEventListener('click', function () {
+      ui.fxMode = !ui.fxMode;
+      if (!ui.fxMode) updateBgSurge(0);
+      var rec = loadStorage();
+      rec.fxMode = ui.fxMode;
+      saveStorage(rec);
+      syncToggleUI();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'Enter') {
+        var certOpen = !$('view-certificate').classList.contains('hidden');
+        var ladderOpen = !$('modal-ladder').classList.contains('hidden');
+        if (!certOpen && !ladderOpen && !ui.spinning) {
+          var activeTag = document.activeElement ? document.activeElement.tagName : '';
+          if (activeTag !== 'SUMMARY' && activeTag !== 'BUTTON') {
+            e.preventDefault();
+            handleSpin();
+          }
+        }
+      }
+    });
+
+    root.addEventListener('resize', resizeCanvas);
+  }
+
+  function initApp() {
+    var rec = loadStorage();
+    ui.soundOn = rec.soundOn;
+    ui.fxMode = rec.fxMode;
+    root.CareerSlot.Sound.setEnabled(ui.soundOn);
+
+    buildLamps();
+    buildStatsGrid();
+    syncToggleUI();
+    updatePlayCounter();
+    bindEvents();
+    startNewGame();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+  </script>
+</body>
+</html>
