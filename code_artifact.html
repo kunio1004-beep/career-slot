@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>社会人人生スロット 〜12 TURNS CAREER SLOT〜</title>
+  <meta name="claude:search" content="社会人の人生をパチスロ風の3×2リールで回すブラウザゲーム。22歳から60歳まで12回転して6つの能力を伸ばし、28歳・40歳・60歳のキャリア審査で最終キャリアと証明書を獲得する。紫紺の遊技場に金色の筐体、虹や金の当たり演出。スマホとPCの両方で遊べる。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Orbitron:wght@700;900&family=Zen+Antique&display=swap" rel="stylesheet">
@@ -1375,6 +1376,194 @@ body.hs .fold {
   border-radius: 999px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
 }
+
+/* ==========================================
+   Responsive: PC / Tablet / Small phone
+   ========================================== */
+.play-area { min-width: 0; }
+/* 長い図柄名がマスからはみ出さないよう折り返す */
+.ct { word-break: normal; overflow-wrap: anywhere; }
+@supports (word-break: auto-phrase) {
+  .ct { word-break: auto-phrase; }
+}
+.key-hint {
+  display: none;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #9ea6cc;
+}
+.key-hint kbd {
+  font-family: var(--num);
+  font-size: 0.68rem;
+  padding: 1px 7px;
+  margin: 0 2px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom-width: 2px;
+  background: rgba(26, 23, 70, 0.9);
+  color: #ffe89e;
+}
+body { min-height: 100vh; }
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #ffe89e;
+  outline-offset: 3px;
+}
+.about-summary,
+.comp-summary { transition: color 0.15s ease; }
+
+@media (hover: hover) and (pointer: fine) {
+  .key-hint { display: block; }
+  .spin-btn:hover:not(:disabled) {
+    filter: brightness(1.08) saturate(1.1);
+    box-shadow: 0 5px 0 #7a4500, 0 0 26px rgba(255, 210, 80, 0.55), 0 10px 20px rgba(0, 0, 0, 0.5);
+  }
+  .spin-btn.exam-mode:hover:not(:disabled) {
+    box-shadow: 0 5px 0 #570011, 0 0 30px rgba(255, 47, 82, 0.75);
+  }
+  .pill-toggle:hover { border-color: rgba(245, 200, 75, 0.85); color: #fff3c4; }
+  .btn-extend:hover { filter: brightness(1.18); }
+  .btn-x:hover { background: #1f2933; }
+  .btn-copy:hover { background: #4356d6; }
+  .about-summary:hover,
+  .comp-summary:hover { color: #fff6cf; }
+  .stat-card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.55), 0 0 14px var(--sc);
+  }
+}
+
+/* スマホ：年表を6×2段にして全部見えるように */
+@media (max-width: 520px) {
+  .timeline-bar {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 16px;
+    column-gap: 4px;
+    overflow: visible;
+  }
+  .tl-pill-wrap { min-width: 0; }
+}
+
+/* 小さいスマホ（〜380px） */
+@media (max-width: 380px) {
+  .fold { padding: 8px 6px 24px; }
+  .header-toggles .pill-toggle { font-size: 0.64rem; padding: 3px 8px; }
+  .stats-grid { gap: 4px; }
+  .stat-card { padding: 5px 6px; }
+  .stat-name { font-size: 0.66rem; }
+  .stat-icon { width: 16px; height: 16px; font-size: 0.58rem; }
+  .stat-num { font-size: 0.8rem; }
+  .machine { padding: 18px 8px 10px; }
+  .window { padding: 7px; }
+  .reel-grid { gap: 5px; }
+  .slot-cell { min-height: 86px; padding: 7px 4px 6px; }
+  .ct { font-size: 0.68rem; }
+  .ce { font-size: 0.6rem; padding: 2px 5px; }
+  .summary-strip { padding: 5px 9px; }
+  .career-history-strip { font-size: 0.66rem; }
+}
+
+/* タブレット・横持ち（600px〜） */
+@media (min-width: 600px) {
+  .fold { max-width: 640px; padding: 16px 16px 32px; }
+  .main-logo { font-size: 2rem; }
+  .header-toggles { flex-direction: row; }
+  .pill-toggle { font-size: 0.78rem; padding: 5px 14px; }
+  .tl-pill { font-size: 0.7rem; padding: 5px 1px; }
+  .slot-cell { min-height: 116px; }
+  .ct { font-size: 0.84rem; }
+  .ce { font-size: 0.72rem; }
+  .spin-btn { font-size: 1.32rem; }
+  .ladder-cabinet,
+  .cert-wrap { max-width: 520px; }
+}
+
+/* PC（960px〜）：左に筐体、右にステータス */
+@media (min-width: 960px) {
+  .fold {
+    max-width: 1200px;
+    padding: 22px 28px 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+    grid-template-rows: auto auto auto auto 1fr auto;
+    grid-template-areas:
+      "head head"
+      "tl   tl"
+      "play stats"
+      "play summary"
+      "play about"
+      "foot foot";
+    column-gap: 28px;
+    align-items: start;
+  }
+  .top-header { grid-area: head; margin-bottom: 14px; }
+  .timeline-bar { grid-area: tl; margin-bottom: 18px; gap: 6px; padding: 16px 4px 6px; }
+  .stats-grid { grid-area: stats; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .summary-strip { grid-area: summary; padding: 10px 16px; margin-bottom: 12px; }
+  .about-card { grid-area: about; }
+  .site-footer { grid-area: foot; margin-top: 18px; }
+  .play-area { grid-area: play; position: sticky; top: 16px; }
+
+  .main-logo { font-size: 2.5rem; }
+  .title-sub { font-size: 0.72rem; }
+  .tl-pill { font-size: 0.78rem; padding: 7px 2px; border-radius: 8px; }
+  .tl-exam-mark { font-size: 0.72rem; top: -15px; }
+
+  .stat-card { padding: 10px 12px; border-radius: 12px; }
+  .stat-icon { width: 24px; height: 24px; font-size: 0.8rem; }
+  .stat-name { font-size: 0.86rem; }
+  .stat-num { font-size: 1.12rem; }
+  .stat-bar-track { height: 8px; }
+  .power-label { font-size: 0.86rem; }
+  .power-val { font-size: 1.7rem; }
+  .career-history-strip { font-size: 0.84rem; }
+  .about-body { font-size: 0.86rem; }
+
+  .machine { padding: 26px 18px 16px; border-radius: 22px; margin-bottom: 16px; }
+  .crest { font-size: 0.74rem; padding: 3px 18px; top: -12px; }
+  .lamps i { width: 11px; height: 11px; }
+  .window { padding: 14px; border-radius: 14px; }
+  .window-head { margin-bottom: 12px; }
+  .win-age { font-size: 1.3rem; }
+  .win-sub { font-size: 0.92rem; }
+  .badge-exam, .badge-rush { font-size: 0.8rem; padding: 3px 11px; }
+  .reel-grid { gap: 12px; }
+  .slot-cell { min-height: 156px; border-radius: 14px; padding: 12px 10px 12px; border-width: 3px; }
+  .slot-cell.idle { font-size: 0.95rem; }
+  .rib { font-size: 0.74rem; padding: 2px 9px; }
+  .mult-badge { font-size: 0.82rem; padding: 2px 7px; }
+  .ct { margin-top: 18px; font-size: 1.02rem; }
+  .ce { font-size: 0.82rem; padding: 3px 10px; }
+
+  .controls-wrap { gap: 10px; margin-bottom: 0; }
+  .spin-btn { font-size: 1.5rem; padding: 18px 22px; }
+  .status-ticker { font-size: 0.92rem; padding: 10px 14px; }
+
+  .ladder-cabinet { max-width: 560px; padding: 22px; }
+  .rung { font-size: 0.92rem; padding: 9px 14px; }
+  .cert-wrap { max-width: 560px; }
+}
+
+/* 大画面（1400px〜） */
+@media (min-width: 1400px) {
+  .fold { max-width: 1320px; }
+  .slot-cell { min-height: 176px; }
+  .ct { font-size: 1.1rem; }
+}
+
+/* 横向きスマホなど背の低い画面 */
+@media (min-width: 960px) and (max-height: 760px) {
+  .play-area { position: static; }
+  .slot-cell { min-height: 128px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-btn { animation: none; }
+  .stat-card:hover { transform: none; }
+}
   </style>
 </head>
 <body>
@@ -1418,6 +1607,7 @@ body.hs .fold {
       </div>
     </div>
 
+    <div class="play-area">
     <!-- Pachislot Cabinet -->
     <section id="slot-machine" class="machine">
       <div class="crest">12 TURNS CAREER SLOT</div>
@@ -1445,6 +1635,8 @@ body.hs .fold {
     <div class="controls-wrap">
       <button id="btn-spin" class="spin-btn" type="button">22歳 を回す！</button>
       <div id="status-ticker" class="status-ticker">ふだんは静か。当たりを引けば RUSH 突入！</div>
+      <div class="key-hint" aria-hidden="true"><kbd>Space</kbd> / <kbd>Enter</kbd> でも回せます</div>
+    </div>
     </div>
 
     <!-- Below the Fold: Rules, Rates & Counter -->
@@ -3236,6 +3428,13 @@ body.hs .fold {
       if (e.key === ' ' || e.key === 'Enter') {
         var certOpen = !$('view-certificate').classList.contains('hidden');
         var ladderOpen = !$('modal-ladder').classList.contains('hidden');
+        if (e.repeat) return;
+        var tagNow = document.activeElement ? document.activeElement.tagName : '';
+        if (ladderOpen && !$('ladder-actions').classList.contains('hidden') && tagNow !== 'BUTTON') {
+          e.preventDefault();
+          handleLadderNext();
+          return;
+        }
         if (!certOpen && !ladderOpen && !ui.spinning) {
           var activeTag = document.activeElement ? document.activeElement.tagName : '';
           if (activeTag !== 'SUMMARY' && activeTag !== 'BUTTON') {
