@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>社会人人生スロット 〜12 TURNS CAREER SLOT〜</title>
+  <meta name="claude:search" content="社会人の人生をパチスロ風の3×2リールで回すブラウザゲーム。22歳から60歳まで12回転して6つの能力を伸ばし、28歳・40歳・60歳のキャリア審査で最終キャリアと証明書を獲得する。紫紺の遊技場に金色の筐体、虹や金の当たり演出。22・28・40・50歳の節目には3社を選んで受ける面接があり、全滅するとブラック企業行き。スマホとPCの両方で遊べる。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Orbitron:wght@700;900&family=Zen+Antique&display=swap" rel="stylesheet">
@@ -1375,6 +1376,339 @@ body.hs .fold {
   border-radius: 999px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
 }
+
+/* ==========================================
+   Responsive: PC / Tablet / Small phone
+   ========================================== */
+.play-area { min-width: 0; }
+/* 長い図柄名がマスからはみ出さないよう折り返す */
+.ct { word-break: normal; overflow-wrap: anywhere; }
+@supports (word-break: auto-phrase) {
+  .ct { word-break: auto-phrase; }
+}
+.key-hint {
+  display: none;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #9ea6cc;
+}
+.key-hint kbd {
+  font-family: var(--num);
+  font-size: 0.68rem;
+  padding: 1px 7px;
+  margin: 0 2px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom-width: 2px;
+  background: rgba(26, 23, 70, 0.9);
+  color: #ffe89e;
+}
+body { min-height: 100vh; }
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #ffe89e;
+  outline-offset: 3px;
+}
+.about-summary,
+.comp-summary { transition: color 0.15s ease; }
+
+@media (hover: hover) and (pointer: fine) {
+  .key-hint { display: block; }
+  .spin-btn:hover:not(:disabled) {
+    filter: brightness(1.08) saturate(1.1);
+    box-shadow: 0 5px 0 #7a4500, 0 0 26px rgba(255, 210, 80, 0.55), 0 10px 20px rgba(0, 0, 0, 0.5);
+  }
+  .spin-btn.exam-mode:hover:not(:disabled) {
+    box-shadow: 0 5px 0 #570011, 0 0 30px rgba(255, 47, 82, 0.75);
+  }
+  .pill-toggle:hover { border-color: rgba(245, 200, 75, 0.85); color: #fff3c4; }
+  .btn-extend:hover { filter: brightness(1.18); }
+  .btn-x:hover { background: #1f2933; }
+  .btn-copy:hover { background: #4356d6; }
+  .about-summary:hover,
+  .comp-summary:hover { color: #fff6cf; }
+  .stat-card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.55), 0 0 14px var(--sc);
+  }
+}
+
+/* スマホ：年表を6×2段にして全部見えるように */
+@media (max-width: 520px) {
+  .timeline-bar {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 16px;
+    column-gap: 4px;
+    overflow: visible;
+  }
+  .tl-pill-wrap { min-width: 0; }
+}
+
+/* 小さいスマホ（〜380px） */
+@media (max-width: 380px) {
+  .fold { padding: 8px 6px 24px; }
+  .header-toggles .pill-toggle { font-size: 0.64rem; padding: 3px 8px; }
+  .stats-grid { gap: 4px; }
+  .stat-card { padding: 5px 6px; }
+  .stat-name { font-size: 0.66rem; }
+  .stat-icon { width: 16px; height: 16px; font-size: 0.58rem; }
+  .stat-num { font-size: 0.8rem; }
+  .machine { padding: 18px 8px 10px; }
+  .window { padding: 7px; }
+  .reel-grid { gap: 5px; }
+  .slot-cell { min-height: 86px; padding: 7px 4px 6px; }
+  .ct { font-size: 0.68rem; }
+  .ce { font-size: 0.6rem; padding: 2px 5px; }
+  .summary-strip { padding: 5px 9px; }
+  .career-history-strip { font-size: 0.66rem; }
+}
+
+/* タブレット・横持ち（600px〜） */
+@media (min-width: 600px) {
+  .fold { max-width: 640px; padding: 16px 16px 32px; }
+  .main-logo { font-size: 2rem; }
+  .header-toggles { flex-direction: row; }
+  .pill-toggle { font-size: 0.78rem; padding: 5px 14px; }
+  .tl-pill { font-size: 0.7rem; padding: 5px 1px; }
+  .slot-cell { min-height: 116px; }
+  .ct { font-size: 0.84rem; }
+  .ce { font-size: 0.72rem; }
+  .spin-btn { font-size: 1.32rem; }
+  .ladder-cabinet,
+  .cert-wrap { max-width: 520px; }
+}
+
+/* PC（960px〜）：左に筐体、右にステータス */
+@media (min-width: 960px) {
+  .fold {
+    max-width: 1200px;
+    padding: 22px 28px 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+    grid-template-rows: auto auto auto auto 1fr auto;
+    grid-template-areas:
+      "head head"
+      "tl   tl"
+      "play stats"
+      "play summary"
+      "play about"
+      "foot foot";
+    column-gap: 28px;
+    align-items: start;
+  }
+  .top-header { grid-area: head; margin-bottom: 14px; }
+  .timeline-bar { grid-area: tl; margin-bottom: 18px; gap: 6px; padding: 16px 4px 6px; }
+  .stats-grid { grid-area: stats; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .summary-strip { grid-area: summary; padding: 10px 16px; margin-bottom: 12px; }
+  .about-card { grid-area: about; }
+  .site-footer { grid-area: foot; margin-top: 18px; }
+  .play-area { grid-area: play; position: sticky; top: 16px; }
+
+  .main-logo { font-size: 2.5rem; }
+  .title-sub { font-size: 0.72rem; }
+  .tl-pill { font-size: 0.78rem; padding: 7px 2px; border-radius: 8px; }
+  .tl-exam-mark { font-size: 0.72rem; top: -15px; }
+
+  .stat-card { padding: 10px 12px; border-radius: 12px; }
+  .stat-icon { width: 24px; height: 24px; font-size: 0.8rem; }
+  .stat-name { font-size: 0.86rem; }
+  .stat-num { font-size: 1.12rem; }
+  .stat-bar-track { height: 8px; }
+  .power-label { font-size: 0.86rem; }
+  .power-val { font-size: 1.7rem; }
+  .career-history-strip { font-size: 0.84rem; }
+  .about-body { font-size: 0.86rem; }
+
+  .machine { padding: 26px 18px 16px; border-radius: 22px; margin-bottom: 16px; }
+  .crest { font-size: 0.74rem; padding: 3px 18px; top: -12px; }
+  .lamps i { width: 11px; height: 11px; }
+  .window { padding: 14px; border-radius: 14px; }
+  .window-head { margin-bottom: 12px; }
+  .win-age { font-size: 1.3rem; }
+  .win-sub { font-size: 0.92rem; }
+  .badge-exam, .badge-rush { font-size: 0.8rem; padding: 3px 11px; }
+  .reel-grid { gap: 12px; }
+  .slot-cell { min-height: 156px; border-radius: 14px; padding: 12px 10px 12px; border-width: 3px; }
+  .slot-cell.idle { font-size: 0.95rem; }
+  .rib { font-size: 0.74rem; padding: 2px 9px; }
+  .mult-badge { font-size: 0.82rem; padding: 2px 7px; }
+  .ct { margin-top: 18px; font-size: 1.02rem; }
+  .ce { font-size: 0.82rem; padding: 3px 10px; }
+
+  .controls-wrap { gap: 10px; margin-bottom: 0; }
+  .spin-btn { font-size: 1.5rem; padding: 18px 22px; }
+  .status-ticker { font-size: 0.92rem; padding: 10px 14px; }
+
+  .ladder-cabinet { max-width: 560px; padding: 22px; }
+  .rung { font-size: 0.92rem; padding: 9px 14px; }
+  .cert-wrap { max-width: 560px; }
+}
+
+/* 大画面（1400px〜） */
+@media (min-width: 1400px) {
+  .fold { max-width: 1320px; }
+  .slot-cell { min-height: 176px; }
+  .ct { font-size: 1.1rem; }
+}
+
+/* 横向きスマホなど背の低い画面 */
+@media (min-width: 960px) and (max-height: 760px) {
+  .play-area { position: static; }
+  .slot-cell { min-height: 128px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-btn { animation: none; }
+  .stat-card:hover { transform: none; }
+}
+
+/* ==========================================
+   節目の面接モーダル
+   ========================================== */
+.iv-cabinet { max-width: 560px; }
+.iv-lead {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #c8cef0;
+  line-height: 1.5;
+}
+.iv-lead b { color: #ffe38e; }
+.iv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.iv-item {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 3.1em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 12px 6px 8px;
+  text-align: left;
+  font-family: var(--body);
+  color: #f4f3ff;
+  background: rgba(26, 23, 70, 0.9);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.12s ease, transform 0.12s ease, opacity 0.2s ease;
+}
+.iv-item:disabled { cursor: default; }
+.iv-h {
+  font-family: var(--num);
+  font-size: 1.2rem;
+  font-weight: 900;
+  text-align: center;
+  color: #ffe36e;
+  line-height: 1;
+}
+.iv-h small {
+  display: block;
+  font-family: var(--body);
+  font-size: 0.56rem;
+  font-weight: 800;
+  color: #9ba6e0;
+  margin-top: 3px;
+}
+.iv-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.iv-grade {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #a6aed9;
+  white-space: nowrap;
+}
+.iv-grade b {
+  font-family: var(--num);
+  font-size: 0.95rem;
+  width: 1.7em;
+  height: 1.7em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: #10061a;
+}
+.g-A b { background: #22d67a; }
+.g-B b { background: #9be15d; }
+.g-C b { background: #ffc21a; }
+.g-D b { background: #ff8a3d; }
+.g-E b { background: #ff2f52; color: #ffffff; }
+.iv-item.sel {
+  border-color: var(--gold);
+  background: rgba(70, 52, 120, 0.95);
+  box-shadow: 0 0 14px rgba(245, 200, 75, 0.35);
+}
+.iv-order {
+  position: absolute;
+  top: -7px;
+  left: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--num);
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: #261600;
+  background: var(--gold);
+}
+.iv-item.sel .iv-order { display: inline-flex; }
+.iv-item.dim { opacity: 0.28; }
+.iv-item.judging { border-color: #ffffff; animation: pulseBadge 0.3s infinite alternate; }
+.iv-item.pass { border-color: #22d67a; background: rgba(20, 90, 60, 0.95); }
+.iv-item.fail { border-color: #555a80; background: rgba(30, 28, 50, 0.95); opacity: 0.7; }
+.iv-stamp {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  font-weight: 900;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.94);
+  transform: translateY(-50%) rotate(-8deg);
+  animation: hankoSlam 0.25s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.iv-stamp.ok { border: 2px solid #dc2626; color: #dc2626; }
+.iv-stamp.ng { border: 2px solid #4b5280; color: #4b5280; }
+.iv-note-black { color: #ff7a92; }
+.iv-item.pass .iv-grade,
+.iv-item.fail .iv-grade { visibility: hidden; }
+.iv-key { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .iv-item:not(:disabled):hover { border-color: rgba(245, 200, 75, 0.8); transform: translateY(-1px); }
+  .iv-key { display: inline; color: #8b93bd; font-size: 0.72rem; }
+}
+@media (min-width: 960px) {
+  .iv-cabinet { max-width: 820px; }
+  .iv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .iv-name { font-size: 0.92rem; }
+}
+@media (max-width: 380px) {
+  .iv-item { gap: 7px; padding: 6px 8px 6px 6px; }
+  .iv-name { font-size: 0.78rem; }
+  .iv-grade { font-size: 0.62rem; }
+}
   </style>
 </head>
 <body>
@@ -1412,12 +1746,11 @@ body.hs .fold {
         <strong id="total-power" class="power-val">60</strong>
       </div>
       <div id="career-history-strip" class="career-history-strip">
-        <span id="strip-28">28歳：―</span>
-        <span class="strip-sep">/</span>
-        <span id="strip-40">40歳：―</span>
+        <span id="strip-company">所属：就活前</span>
       </div>
     </div>
 
+    <div class="play-area">
     <!-- Pachislot Cabinet -->
     <section id="slot-machine" class="machine">
       <div class="crest">12 TURNS CAREER SLOT</div>
@@ -1445,19 +1778,23 @@ body.hs .fold {
     <div class="controls-wrap">
       <button id="btn-spin" class="spin-btn" type="button">22歳 を回す！</button>
       <div id="status-ticker" class="status-ticker">ふだんは静か。当たりを引けば RUSH 突入！</div>
+      <div class="key-hint" aria-hidden="true"><kbd>Space</kbd> / <kbd>Enter</kbd> でも回せます</div>
+    </div>
     </div>
 
     <!-- Below the Fold: Rules, Rates & Counter -->
     <details class="about-card">
       <summary class="about-summary">遊び方・確率と裏設定の仕様</summary>
       <div class="about-body">
-        <p><strong>基本ルール：</strong>新卒22歳から60歳までの全12回転で6つの能力（実務・営業・人脈・資産・胆力・豪運）を伸ばし、<strong>28歳・40歳・60歳</strong>の3つのキャリア審査で頂点を目指します。</p>
+        <p><strong>基本ルール：</strong>新卒22歳から60歳までの全12回転で6つの能力（実務・営業・人脈・資産・胆力・豪運）を伸ばします。<strong>22歳・28歳・40歳・50歳</strong>の節目には面接があり、60歳で最終キャリアが格付けされます。</p>
         <ul>
           <li><strong>横一列そろい（×2）・全マス同色（×5）：</strong>同じレアリティが揃うと獲得ステータスが倍増します。</li>
-          <li><strong>当たり ＆ RUSH：</strong>赤以上を引くと RUSH 突入！ 次回転の継続率は <strong>赤 52% / 金 70% / 虹 84%</strong>。</li>
+          <li><strong>節目の面接：</strong>候補企業から<strong>3社</strong>を選んで受験。企業の難易度は就職偏差値表を参考にしています。能力が高いほど面接偏差値が上がり、A〜E判定で合格率の目安が出ます。受かった中で一番上の会社に入社し、<strong>全滅するとブラック企業行き</strong>。28歳以降は「今の会社に残る」も選べます。</li>
+          <li><strong>所属企業の効果：</strong>入社時に偏差値に応じた能力ボーナス。良い会社ほど当たりやすく、最終格付けにも加点されます（ブラック企業は減点）。</li>
+          <li><strong>当たり ＆ RUSH：</strong>赤以上を引くと RUSH 突入！ 次回転の継続率は <strong>赤 40% / 金 55% / 虹 70%</strong>。</li>
           <li><strong>復活演出：</strong>金・虹の初回当たり時、一度ノーマル揃いに見せてから雷撃で逆転昇格することがあります。</li>
-          <li><strong>虹は裏切らない：</strong>虹図柄を引いた区間は該当審査で<strong>金ランク以上（最終審査なら完全FIRE以上）</strong>が確定保証されます。</li>
-          <li><strong>裏設定（1〜10）：</strong>開始時に秘密の「設定 1〜10」が抽選され（当たり確率 7.0%〜17.8%）、最終証明書で種明かしされます。</li>
+          <li><strong>虹は裏切らない：</strong>虹図柄を引くと、次の面接で<strong>第一志望の内定が確定</strong>。31歳以降に引けば最終審査で<strong>完全FIRE以上</strong>も保証されます。</li>
+          <li><strong>裏設定（1〜10）：</strong>開始時に秘密の「設定 1〜10」が抽選され（当たり確率 4.0%〜10.3%）、最終証明書で種明かしされます。</li>
         </ul>
       </div>
     </details>
@@ -1502,6 +1839,33 @@ body.hs .fold {
   </div>
 
   <!-- ==========================================
+       節目の面接モーダル
+       ========================================== -->
+  <div id="modal-interview" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="iv-title">
+    <div class="ladder-cabinet iv-cabinet">
+      <div class="ladder-head">
+        <div>
+          <div id="iv-eyebrow" class="ladder-eyebrow">JOB INTERVIEW</div>
+          <h2 id="iv-title" class="ladder-title">22歳 新卒就活</h2>
+        </div>
+        <div class="ladder-score-box">
+          <span class="ladder-score-label">あなたの面接偏差値</span>
+          <strong id="iv-player" class="ladder-score-val">50</strong>
+        </div>
+      </div>
+      <div id="iv-rainbow" class="guarantee-banner hidden">🌈 虹は裏切らない：第一志望の内定が確定！</div>
+      <p id="iv-lead" class="iv-lead">受ける会社を3社選んでください。</p>
+      <ul id="iv-list" class="iv-list"></ul>
+      <div id="iv-note" class="ladder-result-note"></div>
+      <div class="ladder-actions">
+        <button id="btn-iv-go" class="spin-btn btn-ladder-primary" type="button" disabled>あと3社選んでください</button>
+        <button id="btn-iv-stay" class="btn-extend hidden" type="button">面接を受けずに今の会社に残る</button>
+        <button id="btn-iv-next" class="spin-btn btn-ladder-primary hidden" type="button">次へ進む →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
        最終キャリア証明書モーダル
        ========================================== -->
   <div id="view-certificate" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cert-final-name">
@@ -1519,11 +1883,11 @@ body.hs .fold {
           <table class="cert-table">
             <tbody>
               <tr>
-                <th>28歳分岐</th>
+                <th>経歴</th>
                 <td id="cert-28">―</td>
               </tr>
               <tr>
-                <th>40歳審査</th>
+                <th>最終所属</th>
                 <td id="cert-40">―</td>
               </tr>
               <tr>
@@ -1574,35 +1938,35 @@ body.hs .fold {
   var CareerSlot = (root.CareerSlot = root.CareerSlot || {});
 
   var SETTINGS = [
-    { level: 1,  weight: 14, atariRate: 0.070, atariTiers: [75, 21, 4] },
-    { level: 2,  weight: 13, atariRate: 0.082, atariTiers: [73, 22, 5] },
-    { level: 3,  weight: 12, atariRate: 0.094, atariTiers: [70, 24, 6] },
-    { level: 4,  weight: 11, atariRate: 0.106, atariTiers: [68, 25, 7] },
-    { level: 5,  weight: 10, atariRate: 0.118, atariTiers: [66, 26, 8] },
-    { level: 6,  weight: 9,  atariRate: 0.130, atariTiers: [63, 28, 9] },
-    { level: 7,  weight: 8,  atariRate: 0.142, atariTiers: [61, 29, 10] },
-    { level: 8,  weight: 7,  atariRate: 0.154, atariTiers: [59, 30, 11] },
-    { level: 9,  weight: 6,  atariRate: 0.166, atariTiers: [56, 32, 12] },
-    { level: 10, weight: 5,  atariRate: 0.178, atariTiers: [54, 33, 13] }
+    { level: 1,  weight: 14, atariRate: 0.040, atariTiers: [82, 16, 2] },
+    { level: 2,  weight: 13, atariRate: 0.047, atariTiers: [81, 17, 2] },
+    { level: 3,  weight: 12, atariRate: 0.054, atariTiers: [79, 18, 3] },
+    { level: 4,  weight: 11, atariRate: 0.061, atariTiers: [78, 19, 3] },
+    { level: 5,  weight: 10, atariRate: 0.068, atariTiers: [76, 20, 4] },
+    { level: 6,  weight: 9,  atariRate: 0.075, atariTiers: [75, 21, 4] },
+    { level: 7,  weight: 8,  atariRate: 0.082, atariTiers: [73, 22, 5] },
+    { level: 8,  weight: 7,  atariRate: 0.089, atariTiers: [72, 23, 5] },
+    { level: 9,  weight: 6,  atariRate: 0.096, atariTiers: [70, 24, 6] },
+    { level: 10, weight: 5,  atariRate: 0.103, atariTiers: [68, 25, 7] }
   ];
 
   var RUSH_CONT = {
-    3: 0.52,
-    4: 0.70,
-    5: 0.84
+    3: 0.40,
+    4: 0.55,
+    5: 0.70
   };
 
   var TURNS = [
-    { label: '22歳', sub: '新卒配属', phase: 'early' },
+    { label: '22歳', sub: '新卒就活', phase: 'early', interview: 'iv22' },
     { label: '24歳', sub: '若手修業', phase: 'early' },
     { label: '26歳', sub: '3年目の壁', phase: 'early' },
-    { label: '28歳', sub: 'キャリア分岐', phase: 'early', exam: 'exam28', examTitle: '28歳 キャリア分岐審査' },
+    { label: '28歳', sub: '転職の節目', phase: 'early', interview: 'iv28' },
     { label: '31歳', sub: '中堅エース', phase: 'mid' },
     { label: '34歳', sub: '副業・修羅場', phase: 'mid' },
     { label: '37歳', sub: 'リーダー期', phase: 'mid' },
-    { label: '40歳', sub: '管理職・独立', phase: 'mid', exam: 'exam40', examTitle: '40歳 ポジション審査' },
+    { label: '40歳', sub: '管理職・転職', phase: 'mid', interview: 'iv40' },
     { label: '45歳', sub: '脂の乗る期', phase: 'late' },
-    { label: '50歳', sub: '経営・資産期', phase: 'late' },
+    { label: '50歳', sub: 'セカンドキャリア', phase: 'late', interview: 'iv50' },
     { label: '55歳', sub: '総仕上げ', phase: 'late' },
     { label: '60歳', sub: '最終格付け', phase: 'late', exam: 'examFinal', examTitle: '最終キャリア格付け審査' }
   ];
@@ -1736,67 +2100,67 @@ body.hs .fold {
         epitaph: '転んでもただでは起きない。この経験が次の人生を照らす。'
       },
       {
-        index: 1, tier: 0, minScore: 870,
+        index: 1, tier: 0, minScore: 750,
         id: 'survivor', name: 'ギリギリ定年サバイバー',
         rankTitle: '現場の生き証人', stampText: '完走',
         epitaph: 'どんな荒波にもしがみつき、最後まで社会人人生を走り切った。'
       },
       {
-        index: 2, tier: 0, minScore: 935,
+        index: 2, tier: 0, minScore: 850,
         id: 'ordinary', name: '平凡だけど平和な会社員',
         rankTitle: '堅実なる市民', stampText: '堅実',
         epitaph: '派手な出世はなくとも、日常の小さな幸せを守り抜いた人生。'
       },
       {
-        index: 3, tier: 1, minScore: 990,
+        index: 3, tier: 1, minScore: 940,
         id: 'window', name: '最強の定時退社・窓際貴族',
         rankTitle: '定時退社の賢者', stampText: '認定',
         epitaph: '出世レースを優雅に降り、心身の自由とプライベートの王となった。'
       },
       {
-        index: 4, tier: 1, minScore: 1120,
+        index: 4, tier: 1, minScore: 1020,
         id: 'manager', name: '勤め上げた優良企業課長',
         rankTitle: '組織の要石', stampText: '認定',
         epitaph: '現場と経営の板挟みを乗りこなし、仲間に慕われた名中間管理職。'
       },
       {
-        index: 5, tier: 2, minScore: 1260,
+        index: 5, tier: 2, minScore: 1140,
         id: 'dual_worker', name: '副業二刀流のスマート社員',
         rankTitle: '複業の達人', stampText: '認定',
         epitaph: '会社の看板に依存せず、複数の収入柱で令和を軽やかに生き抜いた。'
       },
       {
-        index: 6, tier: 2, minScore: 1410,
+        index: 6, tier: 2, minScore: 1270,
         id: 'freelance', name: '孤高のスーパーフリーランス',
         rankTitle: '一匹狼のプロ', stampText: '独立',
         epitaph: '肩書きを捨て、己の腕一本で市場から指名され続けた自由人。'
       },
       {
-        index: 7, tier: 3, minScore: 1580,
+        index: 7, tier: 3, minScore: 1400,
         id: 'director', name: '大企業部長＆悠々自適の老後',
         rankTitle: '王道の成功者', stampText: '栄達',
         epitaph: '確かな実力と人望で組織の中枢を担い、豊かな晩年を迎えた。'
       },
       {
-        index: 8, tier: 3, minScore: 1770,
+        index: 8, tier: 3, minScore: 1570,
         id: 'executive', name: '経営中枢！エリート執行役員',
         rankTitle: '百戦錬磨の重役', stampText: '重役',
         epitaph: '幾多の修羅場を勝ち抜き、企業の舵を取るトップ層へと登り詰めた。'
       },
       {
-        index: 9, tier: 4, minScore: 1990,
+        index: 9, tier: 4, minScore: 1780,
         id: 'president', name: '伝説のサラリーマン社長',
         rankTitle: '組織の頂点', stampText: '頂点',
         epitaph: '平社員の配属ガチャから始まり、ついに組織のトップに君臨した。'
       },
       {
-        index: 10, tier: 4, minScore: 2260,
+        index: 10, tier: 4, minScore: 2170,
         id: 'fire_master', name: '純資産1億円！完全FIRE達成者',
         rankTitle: '経済的自立の覇者', stampText: '自由',
         epitaph: '労働の義務を卒業し、人生のすべての時間を自分の手に取り戻した。'
       },
       {
-        index: 11, tier: 5, minScore: 2650,
+        index: 11, tier: 5, minScore: 2660,
         id: 'unicorn_ceo', name: '時価総額1000億！ユニコーン創業者',
         rankTitle: '6,700万分の1の伝説', stampText: '伝説',
         epitaph: '配属ガチャの記憶すら伝説の序章。時代そのものを塗り替えた革命児。'
@@ -1804,7 +2168,59 @@ body.hs .fold {
     ]
   };
 
+  // 就職偏差値表（文系・2ch由来の通説ランキング）の帯を参考にした業界別の架空企業
+  var COMPANIES = [
+    { id: 'c_mbb',      h: 70, name: '外資系戦略コンサル',         stats: ['skill', 'net'] },
+    { id: 'c_ib',       h: 69, name: '外資系投資銀行',             stats: ['asset', 'guts'] },
+    { id: 'c_policy',   h: 68, name: '政府系金融機関',             stats: ['net', 'asset'] },
+    { id: 'c_shosha1',  h: 67, name: '五大総合商社（財閥系）',     stats: ['sales', 'net'] },
+    { id: 'c_tv',       h: 67, name: 'キー局テレビ',               stats: ['net', 'luck'] },
+    { id: 'c_dev',      h: 66, name: '大手不動産デベロッパー',     stats: ['asset', 'net'] },
+    { id: 'c_ad',       h: 66, name: '大手広告代理店',             stats: ['sales', 'guts'] },
+    { id: 'c_shosha2',  h: 65, name: '総合商社（非財閥系）',       stats: ['sales', 'guts'] },
+    { id: 'c_auto',     h: 65, name: '国内トップ自動車メーカー',   stats: ['skill', 'asset'] },
+    { id: 'c_pub',      h: 64, name: '大手出版社',                 stats: ['skill', 'luck'] },
+    { id: 'c_game',     h: 64, name: '大手ゲームメーカー',         stats: ['skill', 'luck'] },
+    { id: 'c_food',     h: 63, name: '大手食品・飲料メーカー',     stats: ['sales', 'asset'] },
+    { id: 'c_infra',    h: 62, name: '大手電力会社',               stats: ['asset', 'guts'] },
+    { id: 'c_chem',     h: 60, name: '大手化学メーカー',           stats: ['skill', 'asset'] },
+    { id: 'c_telco',    h: 60, name: '大手通信キャリア',           stats: ['skill', 'sales'] },
+    { id: 'c_si',       h: 59, name: '大手SIer',                   stats: ['skill', 'guts'] },
+    { id: 'c_elec',     h: 58, name: '大手総合電機メーカー',       stats: ['skill', 'net'] },
+    { id: 'c_life',     h: 57, name: '大手生命保険',               stats: ['sales', 'net'] },
+    { id: 'c_megab',    h: 57, name: 'メガバンク',                 stats: ['asset', 'guts'] },
+    { id: 'c_gene',     h: 55, name: '大手ゼネコン',               stats: ['guts', 'net'] },
+    { id: 'c_megav',    h: 55, name: '急成長メガベンチャー',       stats: ['skill', 'luck'] },
+    { id: 'c_chigin',   h: 53, name: '地方銀行',                   stats: ['asset', 'net'] },
+    { id: 'c_senmon',   h: 52, name: '中堅専門商社',               stats: ['sales', 'net'] },
+    { id: 'c_maker',    h: 50, name: '中堅部品メーカー',           stats: ['skill', 'asset'] },
+    { id: 'c_local',    h: 48, name: '地元の優良中小企業',         stats: ['net', 'luck'] },
+    { id: 'c_ses',      h: 46, name: '中堅IT（SES）',              stats: ['skill', 'guts'] },
+    { id: 'c_logi',     h: 45, name: '中小物流会社',               stats: ['guts', 'sales'] },
+    { id: 'c_reale',    h: 44, name: '歩合制の不動産営業会社',     stats: ['sales', 'guts'] },
+    { id: 'c_small',    h: 42, name: '地場の小さな商社',           stats: ['net', 'sales'] },
+    { id: 'c_factory',  h: 40, name: '家族経営の町工場',           stats: ['skill', 'guts'] }
+  ];
+
+  var BLACK_COMPANIES = [
+    '株式会社ブラック（サビ残月100時間）',
+    '有限会社やりがい搾取',
+    '株式会社みなし残業ホールディングス',
+    '株式会社根性論コーポレーション',
+    '株式会社休日出勤サービス'
+  ];
+
+  var INTERVIEWS = {
+    iv22: { title: '22歳 新卒就活', eyebrow: 'NEW GRAD INTERVIEW', mu: 130, sd: 45 },
+    iv28: { title: '28歳 転職面接', eyebrow: 'CAREER CHANGE', mu: 380, sd: 120 },
+    iv40: { title: '40歳 管理職転職', eyebrow: 'MANAGEMENT INTERVIEW', mu: 720, sd: 190 },
+    iv50: { title: '50歳 セカンドキャリア面接', eyebrow: 'SECOND CAREER', mu: 920, sd: 220 }
+  };
+
   CareerSlot.DATA = {
+    COMPANIES: COMPANIES,
+    BLACK_COMPANIES: BLACK_COMPANIES,
+    INTERVIEWS: INTERVIEWS,
     SETTINGS: SETTINGS,
     RUSH_CONT: RUSH_CONT,
     TURNS: TURNS,
@@ -2040,10 +2456,12 @@ body.hs .fold {
         rainbow: 0
       },
       guarantees: {
-        exam28: false,
-        exam40: false,
         examFinal: false
       },
+      pendingRainbow: false,
+      company: null,
+      companyHistory: [],
+      companyAtari: 0,
       rainbowTurns: [],
       career28: null,
       career40: null,
@@ -2102,8 +2520,8 @@ body.hs .fold {
 
   function rollNormalTier() {
     var r = Math.random();
-    if (r < 0.58) return 0;
-    if (r < 0.87) return 1;
+    if (r < 0.66) return 0;
+    if (r < 0.92) return 1;
     return 2;
   }
 
@@ -2120,10 +2538,10 @@ body.hs .fold {
 
   function rollHighCount() {
     var r = Math.random() * 100;
-    if (r < 32) return 2;
-    if (r < 62) return 3;
-    if (r < 82) return 4;
-    if (r < 94) return 5;
+    if (r < 45) return 2;
+    if (r < 75) return 3;
+    if (r < 90) return 4;
+    if (r < 97) return 5;
     return 6;
   }
 
@@ -2142,7 +2560,7 @@ body.hs .fold {
       var contRate = DATA.RUSH_CONT[state.rushMaxTier] || 0.52;
       isAtari = Math.random() < contRate;
     } else {
-      var hitRate = Math.min(0.45, settingObj.atariRate + state.atariBonus);
+      var hitRate = Math.max(0.01, Math.min(0.35, settingObj.atariRate + state.atariBonus + state.companyAtari));
       isAtari = Math.random() < hitRate;
     }
 
@@ -2181,7 +2599,7 @@ body.hs .fold {
       if (topTier > state.rushMaxTier) state.rushMaxTier = topTier;
 
       if (topTier >= 4 && state.rushStreak === 1) {
-        var revChance = topTier === 5 ? 0.45 : 0.20;
+        var revChance = topTier === 5 ? 0.35 : 0.15;
         if (Math.random() < revChance) {
           isRevival = true;
         }
@@ -2244,12 +2662,8 @@ body.hs .fold {
       if (state.rainbowTurns.indexOf(curIdx) === -1) {
         state.rainbowTurns.push(curIdx);
       }
-      if (curIdx <= 3) {
-        state.guarantees.exam28 = true;
-      } else {
-        if (curIdx <= 7) state.guarantees.exam40 = true;
-        state.guarantees.examFinal = true;
-      }
+      state.pendingRainbow = true;
+      if (curIdx >= 4) state.guarantees.examFinal = true;
     }
 
     state.turnIndex += 1;
@@ -2277,6 +2691,7 @@ body.hs .fold {
       totalGains: totalGains,
       rushStreak: state.rushStreak,
       triggersExam: turn.exam || null,
+      triggersInterview: turn.interview || null,
       examTitle: turn.examTitle || null
     };
   }
@@ -2286,6 +2701,10 @@ body.hs .fold {
     var s = state.stats;
     var rawPower = s.skill + s.sales + s.net + s.asset + s.guts * 0.55 + s.luck * (0.25 + Math.random() * 1.05);
     var examScore = Math.round(rawPower * (0.95 + Math.random() * 0.10));
+    if (examKey === 'examFinal' && state.company) {
+      examScore += state.company.black ? -120 : Math.round((state.company.h - 50) * 12);
+      examScore = Math.max(0, examScore);
+    }
 
     var naturalIndex = 0;
     for (var i = 0; i < ladder.length; i++) {
@@ -2295,10 +2714,8 @@ body.hs .fold {
     }
 
     var minGuaranteed = 0;
-    if (state.guarantees[examKey]) {
-      if (examKey === 'exam28') minGuaranteed = 6;
-      else if (examKey === 'exam40') minGuaranteed = 6;
-      else if (examKey === 'examFinal') minGuaranteed = 10;
+    if (state.guarantees[examKey] && examKey === 'examFinal') {
+      minGuaranteed = 10;
     }
 
     var finalIndex = Math.max(naturalIndex, minGuaranteed);
@@ -2347,6 +2764,131 @@ body.hs .fold {
     };
   }
 
+  // ==========================================
+  // 節目の面接
+  // ==========================================
+  function getPlayerHensachi(state, key) {
+    var iv = CareerSlot.DATA.INTERVIEWS[key];
+    var s = state.stats;
+    var power = s.skill + s.sales + s.net + s.asset * 0.7 + s.guts * 0.7 + s.luck * 0.8;
+    var h = 50 + 10 * (power - iv.mu) / iv.sd;
+    if (state.company) {
+      h += state.company.black ? -4 : (state.company.h - 55) * 0.25;
+    }
+    return Math.round(Math.max(30, Math.min(80, h)) * 10) / 10;
+  }
+
+  function passChance(companyH, playerH) {
+    var p = 1 / (1 + Math.exp((companyH - playerH - 2) / 3.5));
+    return Math.max(0.02, Math.min(0.95, p));
+  }
+
+  function gradeOf(p) {
+    if (p >= 0.8) return 'A';
+    if (p >= 0.6) return 'B';
+    if (p >= 0.4) return 'C';
+    if (p >= 0.2) return 'D';
+    return 'E';
+  }
+
+  function buildInterviewOffer(state, key) {
+    var all = CareerSlot.DATA.COMPANIES;
+    var playerH = getPlayerHensachi(state, key);
+    var curId = state.company && !state.company.black ? state.company.id : null;
+    var reach = [], match = [], safe = [];
+    for (var i = 0; i < all.length; i++) {
+      var c = all[i];
+      if (c.id === curId) continue;
+      var d = c.h - playerH;
+      if (d > 4) reach.push(c);
+      else if (d >= -4) match.push(c);
+      else safe.push(c);
+    }
+    reach.sort(function (a, b) { return a.h - b.h; });
+    safe.sort(function (a, b) { return b.h - a.h; });
+    function take(list, n, spread) {
+      var pool = list.slice(0, spread);
+      shuffleArray(pool);
+      return pool.slice(0, n);
+    }
+    var picks = take(reach, 3, 8).concat(take(match, 3, 99), take(safe, 3, 6));
+    // 足りない帯は他の帯から補う
+    var rest = all.filter(function (c) { return c.id !== curId && picks.indexOf(c) === -1; });
+    shuffleArray(rest);
+    while (picks.length < 9 && rest.length) picks.push(rest.pop());
+    picks.sort(function (a, b) { return b.h - a.h; });
+
+    var companies = picks.map(function (c) {
+      var p = passChance(c.h, playerH);
+      return { id: c.id, h: c.h, name: c.name, stats: c.stats, p: p, grade: gradeOf(p) };
+    });
+    return {
+      key: key,
+      info: CareerSlot.DATA.INTERVIEWS[key],
+      playerH: playerH,
+      companies: companies,
+      canStay: !!state.company,
+      rainbow: state.pendingRainbow
+    };
+  }
+
+  function joinCompany(state, comp, label) {
+    var bonus = {};
+    if (comp.black) {
+      bonus.guts = 14;
+      state.companyAtari = -0.008;
+    } else {
+      var per = Math.round(Math.max(0, comp.h - 45) * 0.8);
+      for (var i = 0; i < comp.stats.length; i++) {
+        if (per > 0) bonus[comp.stats[i]] = per;
+      }
+      state.companyAtari = (comp.h - 52) * 0.0006;
+    }
+    var keys = Object.keys(bonus);
+    for (var k = 0; k < keys.length; k++) {
+      state.stats[keys[k]] += bonus[keys[k]];
+    }
+    state.company = comp;
+    state.companyHistory.push({ label: label, name: comp.name, h: comp.h, black: !!comp.black });
+    return bonus;
+  }
+
+  function resolveInterview(state, offer, pickedIds) {
+    var label = state.turns[state.turnIndex - 1] ? state.turns[state.turnIndex - 1].label : '';
+    if (!pickedIds || pickedIds.length === 0) {
+      state.companyHistory.push({ label: label, name: state.company.name + '（残留）', h: state.company.h, black: !!state.company.black, stay: true });
+      return { stayed: true, results: [], joined: state.company, black: !!state.company.black, bonus: {} };
+    }
+    var picked = offer.companies.filter(function (c) { return pickedIds.indexOf(c.id) !== -1; });
+    picked.sort(function (a, b) { return b.h - a.h; });
+    var rainbowUsed = false;
+    var results = picked.map(function (c, idx) {
+      var pass = Math.random() < c.p;
+      if (!pass && offer.rainbow && idx === 0) {
+        pass = true;
+        rainbowUsed = true;
+      }
+      return { company: c, pass: pass };
+    });
+    if (offer.rainbow) state.pendingRainbow = false;
+    if (rainbowUsed) state.achievements.push(label + '面接で虹の内定確定が発動！');
+
+    var best = null;
+    for (var i = 0; i < results.length; i++) {
+      if (results[i].pass) { best = results[i].company; break; }
+    }
+    var joined;
+    if (best) {
+      joined = best;
+    } else {
+      var bl = CareerSlot.DATA.BLACK_COMPANIES;
+      joined = { id: 'black', black: true, h: 35, name: bl[Math.floor(Math.random() * bl.length)], stats: ['guts'] };
+      state.blackCount = (state.blackCount || 0) + 1;
+    }
+    var bonus = joinCompany(state, joined, label);
+    return { stayed: false, results: results, joined: joined, black: !best, bonus: bonus, rainbowUsed: rainbowUsed };
+  }
+
   function startExtension(state) {
     if (state.extensionsUsed >= 2 || state.finished) return false;
     state.extensionsUsed += 1;
@@ -2376,12 +2918,14 @@ body.hs .fold {
     if (state.maxRush >= 3) achievements.push('最大 ' + state.maxRush + '連RUSH');
     if (state.extensionsUsed > 0) achievements.push('起業・再挑戦 ' + state.extensionsUsed + '年');
 
-    var c28 = state.career28 ? state.career28.name : '―';
-    var c40 = state.career40 ? state.career40.name : '―';
+    var careerPath = state.companyHistory.filter(function (h) { return !h.stay; })
+      .map(function (h) { return h.label + ' ' + h.name; }).join(' → ') || '―';
+    var lastCompany = state.company ? state.company.name : '―';
+    if (state.blackCount) achievements.push('ブラック企業 ' + state.blackCount + '回');
     var shareText = [
       '【社会人人生スロット】',
       '最終到達：' + finalRung.name + '（' + finalRung.rankTitle + '）',
-      '28歳：' + c28 + ' / 40歳：' + c40,
+      '経歴：' + careerPath,
       '市場価値：' + totalPower + '（虹' + state.counts.rainbow + '・金' + state.counts.gold + '・最大' + state.maxRush + '連RUSH）',
       '初期設定：' + state.setting,
       '#社会人人生スロット #キャリアゲーム'
@@ -2389,8 +2933,8 @@ body.hs .fold {
 
     return {
       finalRung: finalRung,
-      career28: state.career28,
-      career40: state.career40,
+      careerPath: careerPath,
+      lastCompany: lastCompany,
       totalPower: totalPower,
       setting: state.setting,
       counts: state.counts,
@@ -2406,6 +2950,9 @@ body.hs .fold {
     getTotalPower: getTotalPower,
     spinTurn: spinTurn,
     evaluateExam: evaluateExam,
+    getPlayerHensachi: getPlayerHensachi,
+    buildInterviewOffer: buildInterviewOffer,
+    resolveInterview: resolveInterview,
     startExtension: startExtension,
     finalizeGame: finalizeGame
   };
@@ -2699,7 +3246,7 @@ body.hs .fold {
       var wrap = document.createElement('div');
       wrap.className = 'tl-pill-wrap';
 
-      if (t.exam) {
+      if (t.exam || t.interview) {
         var tri = document.createElement('span');
         tri.className = 'tl-exam-mark';
         tri.textContent = '▼';
@@ -2746,8 +3293,9 @@ body.hs .fold {
     }
 
     $('total-power').textContent = String(root.CareerSlot.Engine.getTotalPower(g));
-    $('strip-28').textContent = '28歳：' + (g.career28 ? g.career28.name : '―');
-    $('strip-40').textContent = '40歳：' + (g.career40 ? g.career40.name : '―');
+    $('strip-company').textContent = '所属：' + (g.company
+      ? g.company.name + (g.company.black ? '' : '（偏差値' + g.company.h + '）')
+      : '就活前');
   }
 
   function renderWindowHeader() {
@@ -2757,7 +3305,8 @@ body.hs .fold {
     $('win-sub').textContent = cur.sub;
 
     var examBadge = $('badge-exam');
-    if (cur.exam) examBadge.classList.remove('hidden');
+    examBadge.textContent = cur.interview ? '面接の年' : '審査の年';
+    if (cur.exam || cur.interview) examBadge.classList.remove('hidden');
     else examBadge.classList.add('hidden');
 
     var rushBadge = $('badge-rush');
@@ -2779,7 +3328,7 @@ body.hs .fold {
     } else {
       spinBtn.textContent = cur.label + ' を回す！';
       spinBtn.disabled = ui.spinning;
-      if (cur.exam) spinBtn.classList.add('exam-mode');
+      if (cur.exam || cur.interview) spinBtn.classList.add('exam-mode');
       else spinBtn.classList.remove('exam-mode');
     }
   }
@@ -2927,6 +3476,11 @@ body.hs .fold {
       renderStats(res.totalGains);
       renderWindowHeader();
 
+      if (res.triggersInterview) {
+        return wait(ui.fxMode ? 650 : 240).then(function () {
+          return runInterview(res.triggersInterview);
+        });
+      }
       if (res.triggersExam) {
         return wait(ui.fxMode ? 650 : 240).then(function () {
           return runExamLadder(res.triggersExam, res.examTitle);
@@ -3045,6 +3599,174 @@ body.hs .fold {
     });
   }
 
+  // ==========================================
+  // 節目の面接
+  // ==========================================
+  function runInterview(key) {
+    var offer = root.CareerSlot.Engine.buildInterviewOffer(ui.game, key);
+    ui.iv = { offer: offer, picked: [], phase: 'pick', done: null };
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+
+    $('iv-eyebrow').textContent = offer.info.eyebrow;
+    $('iv-title').textContent = offer.info.title;
+    $('iv-player').textContent = offer.playerH.toFixed(1);
+    $('iv-rainbow').classList.toggle('hidden', !offer.rainbow);
+    var g = ui.game;
+    var lead = '受ける会社を<b>3社</b>選んでください。全部落ちると<b>ブラック企業行き</b>…';
+    if (g.company) {
+      lead = '現在の所属：<b>' + escapeHtml(g.company.name) + '</b>' +
+        (g.company.black ? '' : '（偏差値' + g.company.h + '）') + '<br>' + lead;
+    }
+    $('iv-lead').innerHTML = lead + '<span class="iv-key">（数字キー 1〜9 でも選べます）</span>';
+    $('iv-note').textContent = '';
+    $('btn-iv-next').classList.add('hidden');
+    $('btn-iv-go').classList.remove('hidden');
+    $('btn-iv-stay').classList.toggle('hidden', !offer.canStay);
+
+    var list = $('iv-list');
+    list.textContent = '';
+    offer.companies.forEach(function (c, i) {
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'iv-item';
+      btn.id = 'iv-item-' + i;
+      btn.setAttribute('aria-pressed', 'false');
+      btn.innerHTML =
+        '<span class="iv-order"></span>' +
+        '<span class="iv-h">' + c.h + '<small>偏差値</small></span>' +
+        '<span class="iv-name"></span>' +
+        '<span class="iv-grade g-' + c.grade + '">' + Math.round(c.p * 100) + '% <b>' + c.grade + '</b></span>';
+      btn.querySelector('.iv-name').textContent = c.name;
+      btn.addEventListener('click', function () { toggleInterviewPick(i); });
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+    syncInterviewPicks();
+    $('modal-interview').classList.remove('hidden');
+
+    return new Promise(function (resolve) {
+      ui.iv.done = resolve;
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function toggleInterviewPick(i) {
+    if (!ui.iv || ui.iv.phase !== 'pick') return;
+    var c = ui.iv.offer.companies[i];
+    if (!c) return;
+    var pos = ui.iv.picked.indexOf(c.id);
+    if (pos !== -1) ui.iv.picked.splice(pos, 1);
+    else if (ui.iv.picked.length < 3) ui.iv.picked.push(c.id);
+    root.CareerSlot.Sound.playLadderTick(ui.iv.picked.length / 3);
+    syncInterviewPicks();
+  }
+
+  function syncInterviewPicks() {
+    var iv = ui.iv;
+    iv.offer.companies.forEach(function (c, i) {
+      var btn = $('iv-item-' + i);
+      var pos = iv.picked.indexOf(c.id);
+      btn.classList.toggle('sel', pos !== -1);
+      btn.setAttribute('aria-pressed', pos !== -1 ? 'true' : 'false');
+      btn.querySelector('.iv-order').textContent = pos !== -1 ? String(pos + 1) : '';
+    });
+    var left = 3 - iv.picked.length;
+    var go = $('btn-iv-go');
+    go.disabled = left > 0;
+    go.textContent = left > 0 ? 'あと' + left + '社選んでください' : 'この3社で面接を受ける！';
+  }
+
+  function finishInterview(res) {
+    var iv = ui.iv;
+    iv.phase = 'done';
+    var note = $('iv-note');
+    note.classList.remove('iv-note-black');
+    var bonusText = Object.keys(res.bonus).map(function (k) {
+      return root.CareerSlot.DATA.STAT_MAP[k].label + '+' + res.bonus[k];
+    }).join(' / ');
+    if (res.stayed) {
+      note.textContent = '「' + res.joined.name + '」に残ることにした。';
+    } else if (res.black) {
+      note.classList.add('iv-note-black');
+      note.textContent = '全滅…「' + res.joined.name + '」に入社することに。（' + bonusText + '）';
+      triggerShake(true);
+      root.CareerSlot.Sound.playHanko(false);
+    } else {
+      note.textContent = '「' + res.joined.name + '」に入社決定！（入社ボーナス: ' + bonusText + '）';
+      root.CareerSlot.Sound.playHanko(res.joined.h >= 62);
+      if (res.joined.h >= 64) spawnParticles(50, res.joined.h >= 68 ? 4 : 3);
+    }
+    renderStats(res.stayed ? null : res.bonus);
+    $('btn-iv-go').classList.add('hidden');
+    $('btn-iv-stay').classList.add('hidden');
+    $('btn-iv-next').classList.remove('hidden');
+    $('btn-iv-next').focus({ preventScroll: true });
+  }
+
+  function handleInterviewGo(stay) {
+    var iv = ui.iv;
+    if (!iv || iv.phase !== 'pick') return;
+    if (!stay && iv.picked.length < 3) return;
+    iv.phase = 'judging';
+    var res = root.CareerSlot.Engine.resolveInterview(ui.game, iv.offer, stay ? [] : iv.picked);
+    iv.offer.companies.forEach(function (c, i) {
+      var btn = $('iv-item-' + i);
+      btn.disabled = true;
+      if (iv.picked.indexOf(c.id) === -1 || stay) btn.classList.add('dim');
+    });
+    $('btn-iv-go').disabled = true;
+    $('btn-iv-stay').classList.add('hidden');
+    if (stay) {
+      finishInterview(res);
+      return;
+    }
+    $('iv-note').textContent = '面接中…';
+    var step = ui.fxMode ? 700 : 300;
+    var chain = Promise.resolve();
+    res.results.forEach(function (r) {
+      chain = chain.then(function () {
+        var i = iv.offer.companies.indexOf(r.company);
+        var btn = $('iv-item-' + i);
+        btn.classList.add('judging');
+        root.CareerSlot.Sound.playSpinTick();
+        return wait(step).then(function () {
+          btn.classList.remove('judging');
+          btn.classList.add(r.pass ? 'pass' : 'fail');
+          var stamp = document.createElement('span');
+          stamp.className = 'iv-stamp ' + (r.pass ? 'ok' : 'ng');
+          stamp.textContent = r.pass ? '内定' : 'お祈り';
+          btn.appendChild(stamp);
+          root.CareerSlot.Sound.playReelStop(r.pass ? 3 : 0);
+          if (r.pass) triggerFlash();
+          return wait(step * 0.5);
+        });
+      });
+    });
+    chain.then(function () {
+      finishInterview(res);
+    });
+  }
+
+  function handleInterviewNext() {
+    var iv = ui.iv;
+    if (!iv || iv.phase !== 'done') return;
+    $('modal-interview').classList.add('hidden');
+    var g = ui.game;
+    $('status-ticker').textContent = g.company && g.company.black
+      ? '😇 ブラック企業で耐える日々…次の節目で這い上がれ！'
+      : '🏢 ' + g.company.name + 'で新たなキャリアが始まる！';
+    ui.iv = null;
+    renderTimeline();
+    renderWindowHeader();
+    if (iv.done) iv.done();
+  }
+
   function handleLadderNext() {
     if (!ui.pendingExamResult) return;
     var examKey = ui.pendingExamResult.examKey;
@@ -3092,8 +3814,8 @@ body.hs .fold {
     $('cert-final-name').textContent = cert.finalRung.rankTitle;
     $('cert-epitaph').textContent = cert.finalRung.epitaph;
 
-    $('cert-28').textContent = cert.career28 ? cert.career28.name : '―';
-    $('cert-40').textContent = cert.career40 ? cert.career40.name : '―';
+    $('cert-28').textContent = cert.careerPath;
+    $('cert-40').textContent = cert.lastCompany;
     $('cert-power').textContent = String(cert.totalPower);
     $('cert-record').textContent =
       '虹' + cert.counts.rainbow + ' / 金' + cert.counts.gold + ' / 赤' + cert.counts.red + ' / 最長' + cert.maxRush + '連';
@@ -3148,6 +3870,8 @@ body.hs .fold {
   function startNewGame() {
     $('view-certificate').classList.add('hidden');
     $('modal-ladder').classList.add('hidden');
+    $('modal-interview').classList.add('hidden');
+    ui.iv = null;
     ui.game = root.CareerSlot.Engine.createGame();
     ui.spinning = false;
     ui.lastCert = null;
@@ -3209,6 +3933,9 @@ body.hs .fold {
   function bindEvents() {
     $('btn-spin').addEventListener('click', handleSpin);
     $('btn-ladder-next').addEventListener('click', handleLadderNext);
+    $('btn-iv-go').addEventListener('click', function () { handleInterviewGo(false); });
+    $('btn-iv-stay').addEventListener('click', function () { handleInterviewGo(true); });
+    $('btn-iv-next').addEventListener('click', handleInterviewNext);
     $('btn-ladder-extend').addEventListener('click', handleLadderExtend);
     $('btn-replay').addEventListener('click', startNewGame);
     $('btn-share-x').addEventListener('click', shareToX);
@@ -3233,9 +3960,29 @@ body.hs .fold {
     });
 
     document.addEventListener('keydown', function (e) {
+      if (ui.iv) {
+        if (ui.iv.phase === 'pick' && /^[1-9]$/.test(e.key)) {
+          e.preventDefault();
+          toggleInterviewPick(Number(e.key) - 1);
+        } else if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+          var tagIv = document.activeElement ? document.activeElement.tagName : '';
+          if (tagIv === 'BUTTON') return;
+          e.preventDefault();
+          if (ui.iv.phase === 'pick' && ui.iv.picked.length === 3) handleInterviewGo(false);
+          else if (ui.iv.phase === 'done') handleInterviewNext();
+        }
+        return;
+      }
       if (e.key === ' ' || e.key === 'Enter') {
         var certOpen = !$('view-certificate').classList.contains('hidden');
         var ladderOpen = !$('modal-ladder').classList.contains('hidden');
+        if (e.repeat) return;
+        var tagNow = document.activeElement ? document.activeElement.tagName : '';
+        if (ladderOpen && !$('ladder-actions').classList.contains('hidden') && tagNow !== 'BUTTON') {
+          e.preventDefault();
+          handleLadderNext();
+          return;
+        }
         if (!certOpen && !ladderOpen && !ui.spinning) {
           var activeTag = document.activeElement ? document.activeElement.tagName : '';
           if (activeTag !== 'SUMMARY' && activeTag !== 'BUTTON') {
